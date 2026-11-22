@@ -1,0 +1,426 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\webapplication1.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\webapplication1.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\controllers\\treatmentreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\treatmentreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\controllers\\dailysymptomreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\dailysymptomreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\savedailysymptomreportrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\savedailysymptomreportrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\symptomreportversionfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptomreportversionfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\symptomreportversionsymptom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptomreportversionsymptom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\controllers\\symptomreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\symptomreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\migrations\\20261119104215_addsymptomreportversionfiles.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\migrations\\20261119104215_addsymptomreportversionfiles.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\symptomanswer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptomanswer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\symptomreportversion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptomreportversion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\controllers\\treatmentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\treatmentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\treatmentquestion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\treatmentquestion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\controllers\\parentregistrationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\parentregistrationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\controllers\\babiescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\babiescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\migrations\\20261112104608_addversionedsymptomreports.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\migrations\\20261112104608_addversionedsymptomreports.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\symptomreport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptomreport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\symptomreportversionanswer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptomreportversionanswer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\savesymptomreportrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\savesymptomreportrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\symptom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\symptomquestion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptomquestion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\symptomtype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptomtype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\pc1\\desktop\\proekt\\website\\asp_logic\\webapplication1\\models\\baby.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\baby.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 161,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TreatmentReportsController.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\TreatmentReportsController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\TreatmentReportsController.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\TreatmentReportsController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\TreatmentReportsController.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAA3wCcAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T17:47:57.464Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SymptomReportVersionFile.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomReportVersionFile.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SymptomReportVersionFile.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomReportVersionFile.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SymptomReportVersionFile.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAwwCkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T10:35:07.176Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DailySymptomReportsController.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\DailySymptomReportsController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\DailySymptomReportsController.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\DailySymptomReportsController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\DailySymptomReportsController.cs",
+              "ViewState": "AgIAAFQCAAAAAAAAAAAmwGYCAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T11:05:36.025Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "WebApplication1.csproj",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\WebApplication1.csproj",
+              "RelativeDocumentMoniker": "WebApplication1\\WebApplication1.csproj",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\WebApplication1.csproj",
+              "RelativeToolTip": "WebApplication1\\WebApplication1.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-10T14:53:46.265Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "WebApplication1\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAALEAAAAAAAAAAAAcwL0AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T10:10:07.087Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SaveDailySymptomReportRequest.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SaveDailySymptomReportRequest.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SaveDailySymptomReportRequest.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SaveDailySymptomReportRequest.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SaveDailySymptomReportRequest.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAmwCIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T11:04:20.803Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Program.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Program.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Program.cs",
+              "RelativeToolTip": "WebApplication1\\Program.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAmwFcAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T05:42:51.836Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SymptomReportVersionSymptom.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomReportVersionSymptom.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SymptomReportVersionSymptom.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomReportVersionSymptom.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SymptomReportVersionSymptom.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T10:16:16.776Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "SymptomReportsController.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\SymptomReportsController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\SymptomReportsController.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\SymptomReportsController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\SymptomReportsController.cs",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAmwMUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-10T14:11:54.628Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "20261119104215_AddSymptomReportVersionFiles.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Migrations\\20261119104215_AddSymptomReportVersionFiles.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Migrations\\20261119104215_AddSymptomReportVersionFiles.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Migrations\\20261119104215_AddSymptomReportVersionFiles.cs",
+              "RelativeToolTip": "WebApplication1\\Migrations\\20261119104215_AddSymptomReportVersionFiles.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAADwvy8AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T10:43:45.655Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "SymptomAnswer.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomAnswer.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SymptomAnswer.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomAnswer.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SymptomAnswer.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-10T13:47:22.447Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "SymptomReportVersion.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomReportVersion.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SymptomReportVersion.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomReportVersion.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SymptomReportVersion.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAwwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T10:14:59.269Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "TreatmentsController.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\TreatmentsController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\TreatmentsController.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\TreatmentsController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\TreatmentsController.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAYwDUAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-18T11:51:09.442Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "TreatmentQuestion.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\TreatmentQuestion.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\TreatmentQuestion.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\TreatmentQuestion.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\TreatmentQuestion.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAmwCsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T13:18:37.2Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ParentRegistrationController.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\ParentRegistrationController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\ParentRegistrationController.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\ParentRegistrationController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\ParentRegistrationController.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAgwE8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T08:08:17.702Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "20261112104608_AddVersionedSymptomReports.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Migrations\\20261112104608_AddVersionedSymptomReports.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Migrations\\20261112104608_AddVersionedSymptomReports.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Migrations\\20261112104608_AddVersionedSymptomReports.cs",
+              "RelativeToolTip": "WebApplication1\\Migrations\\20261112104608_AddVersionedSymptomReports.cs",
+              "ViewState": "AgIAAJYAAAAAAAAAAADwv6AAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T10:46:08.495Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "BabiesController.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\BabiesController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\BabiesController.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\BabiesController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\BabiesController.cs",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAowAoAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-10T14:26:17.717Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "SymptomReportVersionAnswer.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomReportVersionAnswer.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SymptomReportVersionAnswer.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomReportVersionAnswer.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SymptomReportVersionAnswer.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAcwB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T10:23:45.822Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "SymptomReport.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomReport.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SymptomReport.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomReport.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SymptomReport.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAA9wBwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T10:14:04.772Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "SaveSymptomReportRequest.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SaveSymptomReportRequest.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SaveSymptomReportRequest.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SaveSymptomReportRequest.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SaveSymptomReportRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-10T13:54:30.509Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "SymptomQuestion.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomQuestion.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SymptomQuestion.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomQuestion.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SymptomQuestion.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAuwCEAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-10T13:52:50.183Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "SymptomType.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomType.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SymptomType.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomType.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SymptomType.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAAACQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-10T13:50:02.453Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Baby.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\Baby.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Baby.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\Baby.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Baby.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAxwCEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-10T13:49:30.899Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Symptom.cs",
+              "DocumentMoniker": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\Symptom.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Symptom.cs",
+              "ToolTip": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\Symptom.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Symptom.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-10T13:48:02.919Z"
+            }
+          ]
+        },
+        {
+          "DockedHeight": 72,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:3:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

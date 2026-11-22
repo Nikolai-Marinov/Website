@@ -1,0 +1,242 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap");
+
+/* ---------- Tokens ---------- */
+:root {
+  --ivory: #fbf6f2;
+  --blush: #f3dcd6;
+  --rose:  #a2525f;   /* main accent (AA contrast with white text) */
+  --rose-dark: #86404c;
+  --sage:  #7f9c88;
+  --ink:   #3b2a2f;
+  --muted: #7a6a6d;
+  --radius: 28px;
+  --shadow: 0 20px 60px rgba(162, 82, 95, 0.18);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100dvh; }
+
+body {
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  /* Own background: soft blush and sage glows over ivory */
+  background:
+    radial-gradient(circle at 12% 18%, rgba(243, 200, 196, 0.85) 0, transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(196, 218, 203, 0.8) 0, transparent 34%),
+    radial-gradient(circle at 80% 88%, rgba(243, 200, 196, 0.7) 0, transparent 40%),
+    radial-gradient(circle at 14% 90%, rgba(196, 218, 203, 0.65) 0, transparent 36%),
+    var(--ivory);
+  background-attachment: scroll; /* fixed is buggy on mobile */
+}
+
+/* ---------- Page layout ---------- */
+.Background {
+  min-height: 100dvh;
+  padding: clamp(14px, 2.5vw, 32px);
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 420px) 1fr;
+  grid-template-rows: auto 1fr;
+  gap: clamp(14px, 2.5vw, 32px);
+  align-items: center;
+}
+
+#zaglavie {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: clamp(8px, 2vw, 20px) 0;
+}
+#zaglavie h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--rose-dark);
+}
+
+/* Photos in an arch frame */
+#shefkata, #desi {
+  grid-row: 2;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 999px 999px 28px 28px;
+  border: 6px solid #fff;
+  box-shadow: var(--shadow);
+}
+#shefkata { grid-column: 1; justify-self: end; }
+#desi     { grid-column: 3; justify-self: start; }
+
+/* ---------- Login card ---------- */
+.login-card {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+  padding: clamp(24px, 3.5vw, 44px);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow);
+}
+
+h2 {
+  margin: 0 0 24px;
+  text-align: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ---------- Form ---------- */
+.input-group { margin-bottom: 16px; }
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.input-group input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* stops iOS zoom on focus */
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.input-group input:focus {
+  border-color: var(--rose);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(162, 82, 95, 0.15);
+}
+
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.password-field input {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--rose-dark);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  background: rgba(162, 82, 95, 0.1);
+}
+
+.password-toggle:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 2px;
+}
+
+.login-card .login-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 999px;
+  background: var(--rose);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.login-card .login-btn:hover { background: var(--rose-dark); }
+
+.nav-button {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: var(--rose);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.nav-button:hover { background: var(--rose-dark); }
+
+.login-btn:focus-visible,
+.nav-button:focus-visible,
+.footer-text a:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 3px;
+}
+
+.footer-text { text-align: center; margin-top: 22px; font-size: 14px; color: var(--muted); }
+.footer-text a { color: var(--rose); font-weight: 700; text-decoration: none; }
+.footer-text a:hover { text-decoration: underline; }
+
+
+
+.registration-errors {
+  color: #a3263d;
+  background: #fff0f2;
+  border: 1px solid #e8b5c0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin: 15px 0;
+  text-align: left;
+}
+
+.registration-errors ul {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+
+.registration-errors li {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+
+
+/* ---------- Tablets & phones: hide photos, center the card ---------- */
+@media (max-width: 900px) {
+  .Background { grid-template-columns: 1fr; }
+  #shefkata, #desi { display: none; }
+  .login-card { grid-column: 1; max-width: 460px; justify-self: center; }
+}
+
+/* ---------- Short landscape phones: compact form ---------- */
+@media (max-height: 500px) {
+  .input-group { margin-bottom: 6px; }
+  h2 { margin-bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

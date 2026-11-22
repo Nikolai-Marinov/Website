@@ -1,0 +1,117 @@
+/* Container for the whole page */
+.page {
+ background: radial-gradient(circle at center, #6b1d4f 0%, #2b0b20 100%);
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+
+  /* This allows the page to grow and scroll naturally */
+  overflow-y: auto; 
+  height: 100vh; /* Keeps the background gradient fixed while content scrolls */
+}
+
+/* Optional: Make the scrollbar look cool/cyclamen to match your theme */
+.page::-webkit-scrollbar {
+  width: 8px;
+}
+
+.page::-webkit-scrollbar-track {
+  background: #2b0b20;
+}
+
+.page::-webkit-scrollbar-thumb {
+  background: #ff69b4;
+  border-radius: 10px;
+}
+
+.Title {
+  font-size: 3rem;
+  margin-bottom: 50px;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  color: #ff69b4;
+  text-shadow: 0 0 10px #ff69b4;
+  flex-shrink: 0; /* Prevents the title from shrinking when list is long */
+}
+
+/* The wrapper for each input/button pair - Made longer here */
+.Label {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 25px;
+  display: flex;
+  gap: 20px;
+  width: 100%; 
+  max-width: 900px; 
+  backdrop-filter: blur(12px);
+  flex-shrink: 0; /* Ensures the card keeps its height when scrolling */
+  transition: all 0.4s ease;
+}
+
+.Label:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-5px);
+  border-color: #ff69b4;
+  box-shadow: 0 12px 40px 0 rgba(255, 105, 180, 0.2);
+}
+
+/* The Text Input */
+.Label input[type="text"] {
+  flex: 1; /* This makes the input grow to fill the long label */
+  background: rgba(0, 0, 0, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 15px;
+  color: #fff;
+  font-size: 1.1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.Label input[type="text"]:focus {
+  border-color: #ff69b4;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* The Button */
+.Button {
+  background: #ff69b4;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0 35px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+  transition: all 0.3s ease;
+}
+
+.Button:hover {
+  background: #ff1493;
+  box-shadow: 0 0 25px rgba(255, 105, 180, 0.6);
+  transform: scale(1.05);
+}
+
+.Button:active {
+  transform: scale(0.95);
+}
+
+.child-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.child-nav .Button {
+  min-height: 44px;
+  padding: 10px 18px;
+}

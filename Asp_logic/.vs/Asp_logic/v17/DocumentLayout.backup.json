@@ -1,0 +1,359 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\controllers\\symptomtypescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\symptomtypescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\models\\symptomquestion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptomquestion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\migrations\\20261101101253_addcodetosymptomtypes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\migrations\\20261101101253_addcodetosymptomtypes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\models\\symptomtype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptomtype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\models\\treatment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\treatment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\models\\treatmenttype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\treatmenttype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\models\\treatmentquestion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\treatmentquestion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\models\\treatmentreport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\treatmentreport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\models\\treatmentanswer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\treatmentanswer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\models\\treatmentreportfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\treatmentreportfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\migrations\\20261031154443_addsymptomandtreatmenttables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\migrations\\20261031154443_addsymptomandtreatmenttables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\migrations\\20261025142332_changebirthdatetodate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\migrations\\20261025142332_changebirthdatetodate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\models\\symptom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\models\\symptomanswer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptomanswer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\models\\symptomreportfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\symptomreportfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\models\\baby.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\baby.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\controllers\\babiescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\babiescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|c:\\users\\admin\\onedrive\\\u0440\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\proekt\\website\\asp_logic\\webapplication1\\controllers\\authtestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{89078FCF-270A-4A69-A624-132C564B7C15}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\authtestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SymptomTypesController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\SymptomTypesController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\SymptomTypesController.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\SymptomTypesController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\SymptomTypesController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-03T11:20:42.717Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "TreatmentReportFile.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\TreatmentReportFile.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\TreatmentReportFile.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\TreatmentReportFile.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\TreatmentReportFile.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAUwBkAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T15:22:13.727Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "TreatmentAnswer.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\TreatmentAnswer.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\TreatmentAnswer.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\TreatmentAnswer.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\TreatmentAnswer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T15:21:26.277Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "TreatmentReport.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\TreatmentReport.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\TreatmentReport.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\TreatmentReport.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\TreatmentReport.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAACEAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T15:20:35.567Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "TreatmentQuestion.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\TreatmentQuestion.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\TreatmentQuestion.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\TreatmentQuestion.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\TreatmentQuestion.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAqwCQAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T15:19:24.455Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "TreatmentType.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\TreatmentType.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\TreatmentType.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\TreatmentType.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\TreatmentType.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T15:15:28.568Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Treatment.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\Treatment.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Treatment.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\Treatment.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Treatment.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAgwCAAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T14:56:09.273Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "WebApplication1\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAUwFkAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T10:43:49.527Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Program.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Program.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Program.cs",
+              "RelativeToolTip": "WebApplication1\\Program.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAUwCgAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T10:43:47.437Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "20261101101253_AddCodeToSymptomTypes.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Migrations\\20261101101253_AddCodeToSymptomTypes.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Migrations\\20261101101253_AddCodeToSymptomTypes.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Migrations\\20261101101253_AddCodeToSymptomTypes.cs",
+              "RelativeToolTip": "WebApplication1\\Migrations\\20261101101253_AddCodeToSymptomTypes.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAkwAoAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-01T10:12:54.245Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SymptomQuestion.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomQuestion.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SymptomQuestion.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomQuestion.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SymptomQuestion.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAwwCoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T14:55:37.672Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\appsettings.json",
+              "RelativeDocumentMoniker": "WebApplication1\\appsettings.json",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\appsettings.json",
+              "RelativeToolTip": "WebApplication1\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-31T15:58:33.936Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SymptomType.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomType.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SymptomType.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomType.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SymptomType.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABQAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T14:55:25.892Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "20261031154443_AddSymptomAndTreatmentTables.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Migrations\\20261031154443_AddSymptomAndTreatmentTables.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Migrations\\20261031154443_AddSymptomAndTreatmentTables.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Migrations\\20261031154443_AddSymptomAndTreatmentTables.cs",
+              "RelativeToolTip": "WebApplication1\\Migrations\\20261031154443_AddSymptomAndTreatmentTables.cs",
+              "ViewState": "AgIAAEkBAAAAAAAAAAAUwFQBAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T15:44:43.556Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "20261025142332_ChangeBirthDateToDate.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Migrations\\20261025142332_ChangeBirthDateToDate.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Migrations\\20261025142332_ChangeBirthDateToDate.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Migrations\\20261025142332_ChangeBirthDateToDate.cs",
+              "RelativeToolTip": "WebApplication1\\Migrations\\20261025142332_ChangeBirthDateToDate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T14:23:32.538Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "SymptomAnswer.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomAnswer.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SymptomAnswer.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomAnswer.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SymptomAnswer.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAQwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T14:55:50.156Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "SymptomReportFile.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomReportFile.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\SymptomReportFile.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\SymptomReportFile.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\SymptomReportFile.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAqwBMAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T14:56:00.188Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Symptom.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\Symptom.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Symptom.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\Symptom.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Symptom.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAiwCkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T11:35:36.609Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "BabiesController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\BabiesController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\BabiesController.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\BabiesController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\BabiesController.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAYwFcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T14:25:17.168Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AuthTestController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\AuthTestController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\AuthTestController.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Controllers\\AuthTestController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\AuthTestController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T12:21:13.152Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Baby.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\Baby.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Baby.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\\u0420\u0430\u0431\u043E\u0442\u0435\u043D \u043F\u043B\u043E\u0442\\Proekt\\Website\\Asp_logic\\WebApplication1\\Models\\Baby.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Baby.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T11:34:46.7Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

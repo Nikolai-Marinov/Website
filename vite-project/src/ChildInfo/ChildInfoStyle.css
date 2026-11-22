@@ -1,0 +1,82 @@
+/* 1. Prevent Scrolling on the entire site */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden; /* This stops all scrolling */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.full-screen-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Exactly 100% of the screen height */
+  width: 100vw;
+  background: linear-gradient(135deg, #cf1b61, #6a1b9a);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* The Glass Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 500px; /* Limits width on big screens */
+  text-align: center;
+}
+
+/* Base Button Style */
+.cool-btn {
+  background-color: #4A90E2;
+  color: white;
+  padding: 20px;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cool-btn:hover {
+  background-color: #357ABD;
+  transform: translateY(-3px);
+}
+
+/* 2. Media Queries (Making it work for different devices) */
+
+/* For Tablets (Small screens) */
+@media (max-width: 768px) {
+  .glass-card {
+    padding: 30px;
+    max-width: 90%;
+  }
+  
+  .cool-btn {
+    font-size: 1rem;
+    padding: 16px;
+  }
+}
+
+/* For Mobile Phones (Very small screens) */
+@media (max-width: 480px) {
+  .glass-card {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .cool-btn {
+    font-size: 0.9rem;
+    padding: 14px;
+    border-radius: 10px;
+  }
+}

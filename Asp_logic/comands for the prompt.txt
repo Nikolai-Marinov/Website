@@ -1,0 +1,37 @@
+dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL --version 8.0.*
+dotnet add package Microsoft.AspNetCore.Identity.EntityFrameworkCore --version 8.0.*
+dotnet add package Microsoft.EntityFrameworkCore.Design --version 8.0.*
+dotnet add package Swashbuckle.AspNetCore
+
+dotnet restore
+dotnet build
+dotnet tool list --global
+dotnet tool install --global dotnet-ef --version 8.* (if the upper is missing)
+dotnet ef database update
+
+For the database
+
+Part 2 — Restore it on the new PC
+First, install PostgreSQL and pgAdmin on the new PC.
+
+1. Create an empty database
+
+In pgAdmin, connect to your new PostgreSQL server. Right-click Databases → Create → Database…. Give it the same name as your original database, for example babytracker, and save.
+
+
+
+2. Select Restore
+
+Right-click the new, empty database and choose Restore….
+
+
+
+3. Select your backup file
+
+Choose the transferred babytracker.backup file and set the format to Custom or tar if pgAdmin asks.
+
+
+
+4. Click Restore
+
+Wait for completion and check the process messages for errors.

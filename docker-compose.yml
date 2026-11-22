@@ -1,0 +1,43 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: babytracker-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: Proekt_Database
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "ChangeThisDockerPassword123!"
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d Proekt_Database"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./Asp_logic/WebApplication1
+      dockerfile: Dockerfile
+    container_name: babytracker-api
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=Proekt_Database;Username=postgres;Password=ChangeThisDockerPassword123!"
+    ports:
+      - "8080:8080"
+    volumes:
+      - uploads_data:/app/uploads
+      - food_diary_files_data:/app/food-diary-files
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  uploads_data:
+  food_diary_files_data:

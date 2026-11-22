@@ -1,0 +1,68 @@
+.details-container {
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: #F4F7F6;
+  
+  font-family: sans-serif;
+   min-height: 100vh; /* ✅ grows with content */
+  overflow-y: auto; 
+}
+
+.progress-header { background: white; padding: 20px; position: sticky; top: 0; }
+.progress-bar { height: 6px; background: #ecf0f1; border-radius: 3px; }
+.fill { height: 100%; background: #3498db; border-radius: 3px; transition: 0.3s; }
+
+.content { padding: 20px; 
+ padding-top: 10px; /* adjust based on your header height */
+  padding-bottom: 60px;}
+.title { font-size: 28px; color: #2c3e50; }
+
+.input-card {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.field-label { display: block; font-weight: bold; margin-bottom: 10px; color: #34495e; }
+
+.chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { 
+  padding: 8px 12px; border-radius: 20px; border: 1px solid #dcdde1; 
+  background: #f0f2f5; cursor: pointer; 
+}
+.chip.active { background: #3498db; color: white; border-color: #2980b9; }
+
+.text-input {
+  resize:none;
+  overflow: hidden;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #EDF2F4;
+  background: #F9FBFC;
+  box-sizing: border-box;
+}
+
+
+
+.nav-buttons { display: flex; gap: 15px; margin-top: 20px; padding-bottom: 40px; }
+.next-btn { flex: 1; background: #27ae60; color: white; padding: 15px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; }
+.back-btn { background: #E0E6ED; color: #7f8c8d; padding: 0 25px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; }
+
+/* Ensure html/body allow scrolling */
+html, body {
+  height: 100%;
+  overflow-y: auto;
+  margin: 0;
+}
+
+.details-container {
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: #F4F7F6;
+  min-height: 100vh;
+  font-family: sans-serif;
+  overflow-y: auto; /* ← add this */
+}

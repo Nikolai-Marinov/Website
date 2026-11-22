@@ -1,0 +1,230 @@
+/*TEZI styles SA ZA Details.jsx I ZA izbiraneNaSimptomi.jsx*/
+
+:root {
+  --bg-color: #F4F7F8;
+  --primary: #3498db;
+  --secondary: #2c3e50;
+  --success: #27ae60;
+  --text-muted: #7F8C8D;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--secondary);
+    overflow-y: auto;   /* ← add this */
+  min-height: 100vh;  /* ← add this */
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.subHeader {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* Grid Layout */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.item {
+  background: white;
+  border: none;
+  border-radius: 20px;
+  padding: 24px 20px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  font-size: 18px;  
+}
+
+.selectedItem { background-color: var(--primary); }
+.mandatoryItem { background-color: #2980b9; cursor: default; }
+
+.iconContainer { position: relative; }
+.lockIcon { position: absolute; top: -5px; right: -10px; color: white; }
+
+.itemText { margin-top: 10px; font-weight: 600; color: #34495E; font-size: 15px; }
+.selectedText { color: white; }
+
+/* Buttons */
+.main-button, .nextBtn {
+  background-color: var(--success);
+  color: white;
+  border: none;
+  padding: 18px;
+  border-radius: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.navigationRow { display: flex; gap: 15px; margin-top: 20px; }
+.backBtn {
+  background: #E0E6ED;
+  border: none;
+  padding: 0 25px;
+  border-radius: 12px;
+  font-weight: bold;
+  color: #7f8c8d;
+  cursor: pointer;
+}
+
+.treatment-media {
+  margin-top: 14px;
+}
+
+.treatment-media img,
+.treatment-media video {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #111;
+}
+
+.treatment-uploaded-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.remove-treatment-file {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: #f5d6e7;
+  color: #7d2858;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.selectionBackBtn {
+  align-self: center;
+  margin-top: 15px;
+  padding: 14px 25px;
+  font-size: 16px;
+}
+
+.nextBtn { flex: 1; }
+
+/* Form Elements */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 20px;
+  margin: -40px -20px 20px -20px;
+  z-index: 10;
+}
+
+.progressLabel { font-size: 12px; font-weight: 800; color: #95a5a6; }
+.progressBase { height: 6px; background: #ecf0f1; border-radius: 3px; margin-top: 5px; }
+.progressFill { height: 100%; background: var(--primary); border-radius: 3px; transition: width 0.3s; }
+
+.inputCard {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.fieldLabel { display: block; font-weight: 700; margin-bottom: 10px; color: #34495e; }
+
+.textInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #EDF2F4;
+  background: #F9FBFC;
+  font-size: 16px;
+   resize: none;        /* ← disables manual resizing */
+  overflow: hidden;    /* ← required for auto-height to work correctly */
+  min-height: 44px;
+}
+
+.optionsRow { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: #f0f2f5;
+  border: 1px solid #dcdde1;
+  cursor: pointer;
+}
+.chipSelected { background: var(--primary); color: white; border-color: #2980b9; }
+
+.radioRow { display: flex; flex-wrap: wrap; gap: 15px; }
+.radioItem { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.radioOuter {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.radioInner { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+
+.question-card textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  
+  /* THIS prevents the manual dragging */
+  resize: none; 
+  
+  /* THIS keeps long text from pushing the box out */
+  overflow-wrap: break-word;
+  word-break: break-word;
+  
+  box-sizing: border-box;
+  display: block;
+}
+
+/* Style for the text areas */
+.question-card textarea {
+  width: 100%; /* Keeps it inside the white container */
+  min-height: 40px; /* Initial height */
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  resize: vertical; /* Allows user to resize manually if needed */
+  font-family: inherit;
+  box-sizing: border-box; /* Crucial for keeping width at 100% */
+}
