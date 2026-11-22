@@ -1,1 +1,1 @@
-като се отвори проекта, трябва да се изпълни тази команда  npm install  на конзолата от vscode и след това да се изпълни cd vite-project и след това npm run dev 
+The detailed project documentation and run instructions are in README.md.
