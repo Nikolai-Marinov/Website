@@ -19,6 +19,7 @@ services:
       retries: 10
 
   api:
+    image: ghcr.io/nikolai-marinov/website-api:latest
     build:
       context: ./Asp_logic/WebApplication1
       dockerfile: Dockerfile
