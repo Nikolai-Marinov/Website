@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { apiRequest } from "./api.js";
+import { apiRequest, API_BASE_URL } from "./api.js";
 import "./FoodDiaryPage.css";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = API_BASE_URL;
 const meals = ["Закуска", "Междинна закуска", "Обяд", "Следобедна закуска", "Вечеря", "Напитка / друго"];
 const signs = ["Обрив", "Сърбеж", "Подуване", "Повръщане", "Диария", "Запек", "Болки в корема", "Кашлица / затруднено дишане", "Друго"];
 const today = new Date().toLocaleDateString("sv-SE");
@@ -12,10 +12,13 @@ const shiftDate = (value, days) => {
   return date.toLocaleDateString("sv-SE");
 };
 
-export default function FoodDiaryPage({ child, token, onBack }) {
+export default function FoodDiaryPage({ child, token, onBack, initialDate, canFulfillRequests = false }) {
   const accessToken = token || sessionStorage.getItem("accessToken");
   const [entries, setEntries] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(today);
+  const [selectedDate, setSelectedDate] = useState(initialDate || today);
+  const [diaryRequests, setDiaryRequests] = useState([]);
+  const [requestMessage, setRequestMessage] = useState("");
+  const [completingRequest, setCompletingRequest] = useState(null);
   const [files, setFiles] = useState([]);
   const [selectedSigns, setSelectedSigns] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -24,6 +27,7 @@ export default function FoodDiaryPage({ child, token, onBack }) {
   const [message, setMessage] = useState("");
   const [previews, setPreviews] = useState({});
   const dayEntries = entries.filter(entry => entry.entryDate === selectedDate);
+  const pendingDayRequests = diaryRequests.filter(request => request.babyId === child.babyId && request.requestedDate === selectedDate && request.status === "Pending");
 
   const loadEntries = async () => {
     const data = await apiRequest(`/api/food-diary/${child.babyId}`, { token: accessToken });
@@ -38,6 +42,15 @@ export default function FoodDiaryPage({ child, token, onBack }) {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [child.babyId, accessToken]);
+
+  useEffect(() => {
+    let active = true;
+    if (!canFulfillRequests) return undefined;
+    apiRequest("/api/parent/food-diary-requests", { token: accessToken })
+      .then(data => { if (active) setDiaryRequests(data); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [child.babyId, accessToken, canFulfillRequests]);
 
   useEffect(() => {
     let active = true;
@@ -67,10 +80,23 @@ export default function FoodDiaryPage({ child, token, onBack }) {
     finally { setSaving(false); }
   };
 
+  const markRequestCompleted = async requestId => {
+    setCompletingRequest(requestId); setError(""); setMessage(""); setRequestMessage("");
+    try {
+      const result = await apiRequest(`/api/parent/food-diary-requests/${requestId}/complete`, { method: "POST", token: accessToken });
+      setRequestMessage(result?.message || "Дневникът е отбелязан като попълнен.");
+      setDiaryRequests(await apiRequest("/api/parent/food-diary-requests", { token: accessToken }));
+    } catch (err) { setError(err.message); }
+    finally { setCompletingRequest(null); }
+  };
+
   return <main className="foodDiaryPage">
     <button className="foodBack" type="button" onClick={onBack}>← Назад към децата</button>
     <h1>Хранителен дневник</h1>
     <p className="foodIntro">Записвайте храненията, количествата и възможните реакции на {child.name}.</p>
+
+    {pendingDayRequests.length > 0 && <section className="foodDiaryRequestNotice"><strong>Медицинско лице поиска дневника за {selectedDate}.</strong>{pendingDayRequests.map(request => <div key={request.requestId}><p>{request.healthcareProfessional}{request.message ? ` · ${request.message}` : ""}</p>{dayEntries.length === 0 ? <small>Добавете поне едно хранене за тази дата, след което отбележете дневника като попълнен.</small> : <button type="button" disabled={completingRequest === request.requestId} onClick={() => markRequestCompleted(request.requestId)}>{completingRequest === request.requestId ? "Запазване…" : "Отбележи дневника като попълнен"}</button>}</div>)}</section>}
+    {requestMessage && <p className="foodSuccess">{requestMessage}</p>}
 
     <form className="foodCard foodForm" onSubmit={submit}>
       <h2>Добави хранене за избрания ден</h2>

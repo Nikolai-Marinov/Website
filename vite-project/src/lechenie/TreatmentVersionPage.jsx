@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import '../ReportVersionPage.css';
+import { API_BASE_URL } from '../api.js';
 
-const API_BASE = 'http://localhost:8080/api';
+const API_BASE = `${API_BASE_URL}/api`;
 
 export default function TreatmentVersionPage({ child, versionId }) {
   const [version, setVersion] = useState(null);

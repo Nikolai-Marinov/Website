@@ -1,0 +1,300 @@
+.accountPage {
+    min-height: calc(100vh - 78px);
+    padding: clamp(28px, 5vw, 62px) 20px 70px;
+    background: transparent;
+    color: var(--theme-ink)
+}
+
+.accountPage>* {
+    width: min(100%, 900px);
+    margin-left: auto;
+    margin-right: auto
+}
+
+.accountHeading {
+    text-align: center;
+    margin-bottom: 30px
+}
+
+.accountEyebrow {
+    color: var(--theme-sage);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .16em
+}
+
+.accountHeading h1 {
+    margin: 8px 0;
+    font: 700 clamp(2rem, 4vw, 3rem)/1.2 "Playfair Display", Georgia, serif;
+    color: var(--theme-rose-dark)
+}
+
+.accountHeading p,
+.accountMuted,
+.accountHint {
+    color: var(--theme-muted)
+}
+
+.accountHeading p {
+    margin: 0
+}
+
+.accountCard {
+    margin-bottom: 16px;
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--theme-border);
+    border-radius: 22px;
+    background: rgba(255, 253, 251, .93);
+    box-shadow: var(--theme-shadow)
+}
+
+.profileIdentity {
+    display: flex;
+    align-items: center;
+    gap: 20px
+}
+
+.profileAvatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 68px;
+    height: 68px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #a2525f, #78927f);
+    color: #fff;
+    font: 700 1.8rem "Playfair Display", Georgia, serif
+}
+
+.profileIdentity h2 {
+    margin: 2px 0;
+    font: 700 1.5rem "Playfair Display", Georgia, serif
+}
+
+.profileIdentity p {
+    margin: 0;
+    color: var(--theme-muted)
+}
+
+.accountGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px
+}
+
+.accountCardTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--theme-rose-dark)
+}
+
+.accountCardTitle h2 {
+    margin: 0;
+    color: inherit;
+    font: 700 1.25rem "Playfair Display", Georgia, serif
+}
+
+.accountCard>p {
+    margin-bottom: 0
+}
+
+.accountMuted {
+    font-size: .88rem
+}
+
+.accountValue {
+    font-weight: 700;
+    overflow-wrap: anywhere
+}
+
+.accountHint {
+    font-size: .85rem
+}
+
+.accountCount {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f4e7e3;
+    color: #914653;
+    font-weight: 800
+}
+
+.accountChildren ul {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0
+}
+
+.accountChildren li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0e7e3
+}
+
+.accountChildren li>span:last-child {
+    display: flex;
+    flex-direction: column
+}
+
+.accountChildren li small {
+    color: var(--theme-muted)
+}
+
+.miniChildAvatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: #eef2ed;
+    color: #68816e;
+    font-weight: 800
+}
+
+.accountAction {
+    min-height: 42px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--theme-rose);
+    color: white;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.accountError {
+    color: #a32638
+}
+
+.settingsGroup {
+    padding-bottom: 14px
+}
+
+.settingRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0e7e3;
+    cursor: pointer
+}
+
+.settingRow span {
+    display: grid;
+    gap: 3px
+}
+
+.settingRow small {
+    color: var(--theme-muted)
+}
+
+.settingRow input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--theme-rose);
+    flex: none
+}
+
+.settingsSaved {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #62806a !important;
+    font-size: .87rem
+}
+
+.settingsNote h2,
+.aboutHero h2,
+.accountGrid h2 {
+    font: 700 1.3rem "Playfair Display", Georgia, serif
+}
+
+.aboutHero {
+    text-align: center;
+    padding: clamp(26px, 5vw, 46px)
+}
+
+.aboutHeart {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border-radius: 18px;
+    background: #f7e8e4;
+    color: #a2525f;
+    font-size: 1.6rem
+}
+
+.aboutHero h2 {
+    max-width: 560px;
+    margin: 0 auto 12px;
+    color: var(--theme-rose-dark);
+    font-size: 1.6rem
+}
+
+.aboutHero p,
+.accountGrid p {
+    color: var(--theme-muted)
+}
+
+.aboutStep {
+    color: var(--theme-sage);
+    font-weight: 800;
+    letter-spacing: .1em
+}
+
+.aboutDisclaimer {
+    padding: 14px 18px;
+    border-left: 3px solid var(--theme-sage);
+    color: var(--theme-muted);
+    font-size: .9rem
+}
+
+.accountPage a {
+    color: var(--theme-rose-dark)
+}
+
+html[data-compact="true"] .accountCard {
+    padding: 18px;
+    margin-bottom: 10px
+}
+
+html[data-compact="true"] .accountPage {
+    padding-top: 30px
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important
+}
+
+@media(max-width:640px) {
+    .accountPage {
+        padding: 28px 14px 48px
+    }
+
+    .accountGrid {
+        grid-template-columns: 1fr
+    }
+
+    .profileIdentity {
+        align-items: flex-start
+    }
+
+    .settingRow {
+        padding: 16px 0
+    }
+}

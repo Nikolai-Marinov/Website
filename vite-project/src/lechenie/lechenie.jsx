@@ -1,8 +1,9 @@
 
 import React, { useEffect, useState } from 'react';
 import '../styles.css';
+import { API_BASE_URL } from '../api.js';
 
-const API_URL = 'http://localhost:8080/api/treatments/setup';
+const API_URL = `${API_BASE_URL}/api/treatments/setup`;
 
 export default function TreatmentSelectionPage({ onStart, onBack, child }) {
   const [treatments, setTreatments] = useState([]);

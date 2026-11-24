@@ -1,2 +1,373 @@
-.foodDiaryPage{min-height:100vh;padding:32px 20px 64px;background:linear-gradient(135deg,#faf1ed,#f5f5ef);color:#382b37;font-family:inherit}.foodDiaryPage>h1,.foodDiaryPage>h2{text-align:center;color:#914553;font-family:Georgia,serif}.foodDiaryPage>h1{font-size:clamp(2rem,5vw,3.2rem);margin:16px 0 8px}.foodIntro{text-align:center;margin:0 auto 28px;color:#665966}.foodBack{border:1px solid #e7d7d0;border-radius:10px;background:#fff;padding:10px 16px;color:#8c4454;cursor:pointer}.foodCard{max-width:900px;margin:0 auto 24px;background:#fffdfc;border:1px solid #eadbd5;border-radius:18px;padding:24px;box-shadow:0 8px 30px #603a2910}.foodForm h2,.foodHistory>h2{text-align:center;color:#914553;font-family:Georgia,serif}.foodGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.foodGrid label,.foodWide{display:flex;flex-direction:column;gap:7px;font-weight:600}.foodGrid input,.foodGrid select,.foodWide textarea,.foodWide input{box-sizing:border-box;width:100%;border:1px solid #e8d9d3;border-radius:10px;background:#fff;padding:11px;color:#382b37;font:inherit}.foodWide{margin-top:17px}.foodWide textarea{resize:vertical}.foodWide small{font-weight:400;color:#746b71}.foodSigns{margin-top:18px;border:1px solid #eadbd5;border-radius:12px;padding:14px;display:flex;flex-wrap:wrap;gap:12px 18px}.foodSigns legend{font-weight:700;color:#914553}.foodSigns label{display:flex;gap:6px;align-items:center}.foodSelectedFiles{list-style:none;padding:0;margin:8px 0}.foodSelectedFiles li{display:flex;justify-content:space-between;padding:6px 10px;background:#f8f1ee}.foodSelectedFiles button{border:0;background:none;color:#914553;font-size:20px;cursor:pointer}.foodSubmit{display:block;margin:20px auto 0;border:0;border-radius:10px;background:#a64d5d;color:white;padding:12px 24px;font-weight:700;cursor:pointer}.foodSubmit:disabled{opacity:.6}.foodError,.foodSuccess{text-align:center}.foodError{color:#a32638}.foodSuccess{color:#267044}.foodEntry header{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;border-bottom:1px solid #eee1dc;padding-bottom:12px}.foodEntry header span{color:#934756;font-weight:700}.foodEntry h3{font-family:Georgia,serif;font-size:1.5rem;margin:5px 0}.foodEntry time{color:#716671}.foodEntry dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}.foodEntry dl div{display:flex;justify-content:space-between;gap:12px;border-radius:9px;background:#f8f1ee;padding:10px 12px}.foodEntry dt{color:#706571}.foodEntry dd{margin:0;text-align:right;font-weight:700}.foodNotes{white-space:pre-wrap}.foodMedia{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.foodMedia a{display:block;width:min(220px,45%);height:150px}.foodMedia img,.foodMedia video{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid #eadbd5}.foodMedia video{background:#222}.foodHistory>h2{margin:38px 0 22px}@media(max-width:600px){.foodDiaryPage{padding:20px 12px 40px}.foodCard{padding:17px}.foodGrid,.foodEntry dl{grid-template-columns:1fr}.foodEntry header{display:block}.foodEntry time{font-size:.9rem}}
-.foodDayPicker{max-width:900px;margin:0 auto 18px;display:flex;justify-content:center;align-items:end;gap:14px}.foodDayPicker button{border:1px solid #e7d7d0;border-radius:10px;background:#fff;padding:10px 14px;color:#8c4454;cursor:pointer}.foodDayPicker button:disabled{opacity:.45;cursor:default}.foodDayPicker label{display:flex;flex-direction:column;gap:6px;color:#665966;font-weight:600}.foodDayPicker input{border:1px solid #e7d7d0;border-radius:10px;padding:9px;background:#fff;color:#382b37}.foodDaySummary{text-align:center;color:#665966;margin:0 0 16px}@media(max-width:600px){.foodDayPicker{gap:7px}.foodDayPicker button{padding:9px 8px}.foodDayPicker input{max-width:130px}}
+.foodDiaryPage {
+    min-height: 100vh;
+    padding: 32px 20px 64px;
+    background: linear-gradient(135deg, #faf1ed, #f5f5ef);
+    color: #382b37;
+    font-family: inherit
+}
+
+.foodDiaryPage>h1,
+.foodDiaryPage>h2 {
+    text-align: center;
+    color: #914553;
+    font-family: Georgia, serif
+}
+
+.foodDiaryPage>h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin: 16px 0 8px
+}
+
+.foodIntro {
+    text-align: center;
+    margin: 0 auto 28px;
+    color: #665966
+}
+
+.foodBack {
+    border: 1px solid #e7d7d0;
+    border-radius: 10px;
+    background: #fff;
+    padding: 10px 16px;
+    color: #8c4454;
+    cursor: pointer
+}
+
+.foodCard {
+    max-width: 900px;
+    margin: 0 auto 24px;
+    background: #fffdfc;
+    border: 1px solid #eadbd5;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 8px 30px #603a2910
+}
+
+.foodForm h2,
+.foodHistory>h2 {
+    text-align: center;
+    color: #914553;
+    font-family: Georgia, serif
+}
+
+.foodGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px
+}
+
+.foodGrid label,
+.foodWide {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-weight: 600
+}
+
+.foodGrid input,
+.foodGrid select,
+.foodWide textarea,
+.foodWide input {
+    box-sizing: border-box;
+    width: 100%;
+    border: 1px solid #e8d9d3;
+    border-radius: 10px;
+    background: #fff;
+    padding: 11px;
+    color: #382b37;
+    font: inherit
+}
+
+.foodWide {
+    margin-top: 17px
+}
+
+.foodWide textarea {
+    resize: vertical
+}
+
+.foodWide small {
+    font-weight: 400;
+    color: #746b71
+}
+
+.foodSigns {
+    margin-top: 18px;
+    border: 1px solid #eadbd5;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px
+}
+
+.foodSigns legend {
+    font-weight: 700;
+    color: #914553
+}
+
+.foodSigns label {
+    display: flex;
+    gap: 6px;
+    align-items: center
+}
+
+.foodSelectedFiles {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0
+}
+
+.foodSelectedFiles li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: #f8f1ee
+}
+
+.foodSelectedFiles button {
+    border: 0;
+    background: none;
+    color: #914553;
+    font-size: 20px;
+    cursor: pointer
+}
+
+.foodSubmit {
+    display: block;
+    margin: 20px auto 0;
+    border: 0;
+    border-radius: 10px;
+    background: #a64d5d;
+    color: white;
+    padding: 12px 24px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.foodSubmit:disabled {
+    opacity: .6
+}
+
+.foodError,
+.foodSuccess {
+    text-align: center
+}
+
+.foodError {
+    color: #a32638
+}
+
+.foodSuccess {
+    color: #267044
+}
+
+.foodEntry header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: flex-start;
+    border-bottom: 1px solid #eee1dc;
+    padding-bottom: 12px
+}
+
+.foodEntry header span {
+    color: #934756;
+    font-weight: 700
+}
+
+.foodEntry h3 {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    margin: 5px 0
+}
+
+.foodEntry time {
+    color: #716671
+}
+
+.foodEntry dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px
+}
+
+.foodEntry dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-radius: 9px;
+    background: #f8f1ee;
+    padding: 10px 12px
+}
+
+.foodEntry dt {
+    color: #706571
+}
+
+.foodEntry dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 700
+}
+
+.foodNotes {
+    white-space: pre-wrap
+}
+
+.foodMedia {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px
+}
+
+.foodMedia a {
+    display: block;
+    width: min(220px, 45%);
+    height: 150px
+}
+
+.foodMedia img,
+.foodMedia video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #eadbd5
+}
+
+.foodMedia video {
+    background: #222
+}
+
+.foodHistory>h2 {
+    margin: 38px 0 22px
+}
+
+@media(max-width:600px) {
+    .foodDiaryPage {
+        padding: 20px 12px 40px
+    }
+
+    .foodCard {
+        padding: 17px
+    }
+
+    .foodGrid,
+    .foodEntry dl {
+        grid-template-columns: 1fr
+    }
+
+    .foodEntry header {
+        display: block
+    }
+
+    .foodEntry time {
+        font-size: .9rem
+    }
+}
+
+.foodDayPicker {
+    max-width: 900px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 14px
+}
+
+.foodDayPicker button {
+    border: 1px solid #e7d7d0;
+    border-radius: 10px;
+    background: #fff;
+    padding: 10px 14px;
+    color: #8c4454;
+    cursor: pointer
+}
+
+.foodDayPicker button:disabled {
+    opacity: .45;
+    cursor: default
+}
+
+.foodDayPicker label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #665966;
+    font-weight: 600
+}
+
+.foodDayPicker input {
+    border: 1px solid #e7d7d0;
+    border-radius: 10px;
+    padding: 9px;
+    background: #fff;
+    color: #382b37
+}
+
+.foodDaySummary {
+    text-align: center;
+    color: #665966;
+    margin: 0 0 16px
+}
+
+@media(max-width:600px) {
+    .foodDayPicker {
+        gap: 7px
+    }
+
+    .foodDayPicker button {
+        padding: 9px 8px
+    }
+
+    .foodDayPicker input {
+        max-width: 130px
+    }
+}
+
+.foodDiaryRequestNotice {
+    max-width: 850px;
+    margin: 0 auto 22px;
+    padding: 18px 22px;
+    border: 1px solid #d9b9a8;
+    border-left: 5px solid #a64d5d;
+    border-radius: 14px;
+    background: #fffaf7;
+    box-shadow: 0 5px 20px #603a2910
+}
+
+.foodDiaryRequestNotice>strong {
+    color: #914553
+}
+
+.foodDiaryRequestNotice>div {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #efdfd8
+}
+
+.foodDiaryRequestNotice p {
+    margin: 4px 0 10px
+}
+
+.foodDiaryRequestNotice small {
+    display: block;
+    margin-bottom: 8px;
+    color: #665966
+}
+
+.foodDiaryRequestNotice button {
+    border: 0;
+    border-radius: 9px;
+    background: #a64d5d;
+    color: #fff;
+    padding: 10px 14px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.foodDiaryRequestNotice button:disabled {
+    opacity: .6
+}

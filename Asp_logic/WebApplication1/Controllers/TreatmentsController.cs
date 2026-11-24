@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Data;
+using WebApplication1.Services;
 
 namespace WebApplication1.Controllers;
 
@@ -54,9 +55,9 @@ public class TreatmentsController : ControllerBase
                 .Select(q => new
                 {
                     q.QuestionId,
-                    q.QuestionText,
-                    q.AnswerType,
-                    q.Options,
+                    QuestionText = QuestionChoiceCatalog.ForTreatment(q.QuestionId)?.QuestionText ?? q.QuestionText,
+                    AnswerType = QuestionChoiceCatalog.ForTreatment(q.QuestionId)?.AnswerType ?? q.AnswerType,
+                    Options = QuestionChoiceCatalog.ForTreatment(q.QuestionId)?.Options ?? q.Options,
                     q.DisplayOrder,
                     q.IsRequired
                 });

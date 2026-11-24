@@ -49,9 +49,8 @@ public class SymptomReportsController : ControllerBase
         }
 
         // Make sure this baby belongs to the logged-in parent.
-        var babyExists = await _context.Babies.AnyAsync(b =>
-            b.BabyId == request.BabyId &&
-            b.ParentId == userId);
+        var babyExists = User.IsInRole("Admin") || await _context.Babies.AnyAsync(b =>
+            b.BabyId == request.BabyId && b.ParentId == userId);
 
         if (!babyExists)
             return NotFound(new { message = "Baby not found." });

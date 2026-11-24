@@ -6,17 +6,12 @@ import desi from "./assets/desi.jpg";
 import "./Fon.css";
 import { loginParent } from "./api";
 
-export default function Login({ onSignUpClick, onSignInClick }) {
+export default function Login({ onSignInClick }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
-  const handleSignUp = (e) => {
-    e.preventDefault();
-    onSignUpClick();
-  };
 
   const handleSignIn = async (e) => {
     e.preventDefault();
@@ -33,6 +28,7 @@ export default function Login({ onSignUpClick, onSignInClick }) {
 
       // Save the token for authenticated API requests.
       sessionStorage.setItem("accessToken", data.accessToken);
+      sessionStorage.setItem("parentEmail", email);
 
       // Pass the authenticated user data up to App.
       if (onSignInClick) {
@@ -103,12 +99,6 @@ export default function Login({ onSignUpClick, onSignInClick }) {
           </button>
         </form>
 
-        <p className="footer-text">
-          Нямате профил?{" "}
-          <a href="#" onClick={handleSignUp}>
-            Регистрация
-          </a>
-        </p>
       </div>
     </div>
   );

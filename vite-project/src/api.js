@@ -1,4 +1,5 @@
-const API_URL = import.meta.env.VITE_API_URL;
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:8080").replace(/\/+$/, "");
+const API_URL = API_BASE_URL;
 
 export async function apiRequest(path, { token, ...options } = {}) {
   const isFormData = options.body instanceof FormData;
@@ -60,10 +61,10 @@ function translateApiMessage(message) {
   return translations[message] || message;
 }
 
-export async function registerParent(email, password) {
+export async function registerParent(parentName, email, password) {
   return apiRequest("/api/account/register-parent", {
     method: "POST",
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ parentName, email, password }),
   });
 }
 

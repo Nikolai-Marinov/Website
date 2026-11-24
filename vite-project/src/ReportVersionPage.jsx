@@ -1,7 +1,8 @@
 
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from './api.js';
 
-const API_URL = "http://localhost:8080/api/daily-symptom-reports";
+const API_URL = `${API_BASE_URL}/api/daily-symptom-reports`;
 
 export default function ReportVersionPage() {
   const [version, setVersion] = useState(null);

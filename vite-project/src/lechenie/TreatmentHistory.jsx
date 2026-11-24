@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import '../styles.css';
+import { API_BASE_URL } from '../api.js';
 
-const API_BASE = 'http://localhost:8080/api';
+const API_BASE = `${API_BASE_URL}/api`;
 
 export default function TreatmentHistory({ child, onBack, onOpenVersion }) {
   const [versions, setVersions] = useState([]);

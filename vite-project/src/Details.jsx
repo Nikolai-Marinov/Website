@@ -1,8 +1,9 @@
 
 import React, { useState, useEffect } from 'react';
 import './styles.css';
+import { API_BASE_URL } from './api.js';
 
-const API_BASE = 'http://localhost:8080/api';
+const API_BASE = `${API_BASE_URL}/api`;
 const TYPES_URL = `${API_BASE}/symptom-types`;
 const TODAY_URL = `${API_BASE}/daily-symptom-reports/today`;
 const SAVE_URL = `${API_BASE}/daily-symptom-reports`;
@@ -83,6 +84,23 @@ export default function SymptomDetails({
             });
           });
 
+          // Discard legacy free-text values that no longer exist in the new choice lists.
+          types.forEach(symptom => {
+            (symptom.questions || []).forEach(question => {
+              const key = `${symptom.symptomTypeId}_${question.questionId}`;
+              const value = savedAnswers[key];
+              if (value == null) return;
+              const options = question.options || [];
+              if (question.answerType === 'dropdown' || question.answerType === 'radio') {
+                if (!options.includes(value)) delete savedAnswers[key];
+              } else if (question.answerType === 'multi') {
+                const selected = String(value).split(', ').filter(item => options.includes(item));
+                if (selected.length) savedAnswers[key] = selected;
+                else delete savedAnswers[key];
+              }
+            });
+          });
+
           setFormData(savedAnswers);
           setLoadedToday(true);
         } else {
@@ -125,6 +143,24 @@ export default function SymptomDetails({
       ...previousData,
       [`${currentSymptomId}_${questionId}`]: value
     }));
+  };
+
+  const toggleMulti = (questionId, option, options) => {
+    const key = `${currentSymptomId}_${questionId}`;
+    setFormData(previous => {
+      const stored = previous[key];
+      const selected = Array.isArray(stored)
+        ? stored
+        : typeof stored === 'string'
+          ? stored.split(', ').filter(value => options.includes(value))
+          : [];
+      return {
+        ...previous,
+        [key]: selected.includes(option)
+          ? selected.filter(value => value !== option)
+          : [...selected, option]
+      };
+    });
   };
 
   const handleFileChange = event => {
@@ -217,11 +253,13 @@ export default function SymptomDetails({
       );
 
       const answers = (symptom?.questions || [])
-        .map(question => ({
-          questionId: question.questionId,
-          answerValue:
-            formData[`${id}_${question.questionId}`] ?? ''
-        }))
+        .map(question => {
+          const value = formData[`${id}_${question.questionId}`] ?? '';
+          return {
+            questionId: question.questionId,
+            answerValue: Array.isArray(value) ? value.join(', ') : value
+          };
+        })
         .filter(answer => answer.answerValue.trim() !== '');
 
       answers.forEach((answer, answerIndex) => {
@@ -375,21 +413,39 @@ export default function SymptomDetails({
               {field.answerType === 'radio' && (
                 <div className="radioRow">
                   {field.options.map(opt => (
-                    <div
+                    <label
                       key={opt}
                       className="radioItem"
-                      onClick={() => updateField(field.questionId, opt)}
                     >
-                      <div className="radioOuter">
-                        {formData[
-                          `${currentSymptomId}_${field.questionId}`
-                        ] === opt && (
-                          <div className="radioInner" />
-                        )}
-                      </div>
+                      <input
+                        type="radio"
+                        name={`symptom-${currentSymptomId}-${field.questionId}`}
+                        checked={formData[`${currentSymptomId}_${field.questionId}`] === opt}
+                        onChange={() => updateField(field.questionId, opt)}
+                      />
                       <span>{opt}</span>
-                    </div>
+                    </label>
                   ))}
+                </div>
+              )}
+
+              {field.answerType === 'multi' && (
+                <div className="optionsRow" role="group" aria-label={field.questionText}>
+                  {(field.options || []).map(opt => {
+                    const stored = formData[`${currentSymptomId}_${field.questionId}`];
+                    const selected = Array.isArray(stored)
+                      ? stored
+                      : typeof stored === 'string'
+                        ? stored.split(', ').filter(value => (field.options || []).includes(value))
+                        : [];
+                    return <button
+                      type="button"
+                      key={opt}
+                      aria-pressed={selected.includes(opt)}
+                      className={`chip ${selected.includes(opt) ? 'chipSelected' : ''}`}
+                      onClick={() => toggleMulti(field.questionId, opt, field.options || [])}
+                    >{opt}</button>;
+                  })}
                 </div>
               )}
 

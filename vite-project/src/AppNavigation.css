@@ -1,0 +1,178 @@
+.appNavShell {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 24px;
+    min-height: 78px;
+    padding: 10px clamp(16px, 4vw, 54px);
+    border-bottom: 1px solid rgba(234, 222, 216, .9);
+    background: rgba(255, 253, 251, .94);
+    box-shadow: 0 5px 24px rgba(64, 43, 46, .06);
+    backdrop-filter: blur(16px)
+}
+
+.appNavBrand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #412f35;
+    white-space: nowrap
+}
+
+.appNavMark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: #f6e8e4;
+    color: #9b4b59
+}
+
+.appNavBrand strong,
+.appNavBrand small {
+    display: block
+}
+
+.appNavBrand strong {
+    font: 700 1.03rem/1.2 "Playfair Display", Georgia, serif
+}
+
+.appNavBrand small {
+    margin-top: 3px;
+    color: #857678;
+    font-size: .72rem
+}
+
+.appNavLinks {
+    display: flex;
+    justify-content: center;
+    gap: 6px
+}
+
+.appNavLink,
+.appNavSignOut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #685b5e;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .18s, color .18s
+}
+
+.appNavLink:hover,
+.appNavSignOut:hover {
+    background: #f7efec;
+    color: #914653
+}
+
+.appNavLink.isActive {
+    background: #f4e7e3;
+    color: #914653
+}
+
+.appNavAccount {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0
+}
+
+.appNavAvatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #7e9783;
+    color: #fff;
+    font-weight: 800
+}
+
+.appNavEmail {
+    max-width: 145px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #675a5d;
+    font-size: .83rem
+}
+
+.appNavSignOut {
+    color: #8b4a54
+}
+
+.appNavSignOut span {
+    font-size: .85rem
+}
+
+@media(max-width:900px) {
+    .appNavShell {
+        grid-template-columns: 1fr auto;
+        gap: 8px
+    }
+
+    .appNavBrand {
+        grid-column: 1
+    }
+
+    .appNavLinks {
+        grid-column: 1/-1;
+        grid-row: 2;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 2px
+    }
+
+    .appNavAccount {
+        grid-column: 2;
+        grid-row: 1
+    }
+
+    .appNavEmail {
+        max-width: 100px
+    }
+}
+
+@media(max-width:520px) {
+    .appNavShell {
+        padding: 9px 12px
+    }
+
+    .appNavBrand small {
+        display: none
+    }
+
+    .appNavLink {
+        min-height: 40px;
+        padding: 8px 10px;
+        font-size: .83rem
+    }
+
+    .appNavLink svg {
+        width: 16px
+    }
+
+    .appNavEmail {
+        display: none
+    }
+
+    .appNavSignOut {
+        padding: 8px
+    }
+
+    .appNavSignOut span {
+        display: none
+    }
+}

@@ -1,8 +1,7 @@
 
 import "./Fon.css";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ReportVersionPage from "./ReportVersionPage.jsx";
-import RegisterPage from "./RegisterPage.jsx";
 import ThirdPage from "./ThirdPage/ThirdPage.jsx";
 import Stranica from "./login.jsx";
 import SelectionPage from "./izbiraneNaSimptomi.jsx";
@@ -14,6 +13,10 @@ import TreatmentDetails from "./lechenie/informaciqZaLechenie.jsx";
 import TreatmentHistory from "./lechenie/TreatmentHistory.jsx";
 import TreatmentVersionPage from "./lechenie/TreatmentVersionPage.jsx";
 import FoodDiaryPage from "./FoodDiaryPage.jsx";
+import AppNavigation from "./AppNavigation.jsx";
+import { ProfilePage, SettingsPage, AboutPage } from "./AccountPages.jsx";
+import { AdminDashboard, MedicalDashboard, MedicalAccessPage, ParentNotificationsPage } from "./RolePages.jsx";
+import { apiRequest } from "./api.js";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(
@@ -21,10 +24,19 @@ export default function App() {
       ? "reportView"
       : window.location.pathname === "/treatment-report-view"
         ? "treatmentVersion"
-        : "login"
+        : sessionStorage.getItem("accessToken") ? "babyList" : "login"
 );
   const [selectedIds, setSelectedIds] = useState([]);
-  const [parent, setParent] = useState(null);
+  const [parent, setParent] = useState(() => {
+    const accessToken = sessionStorage.getItem("accessToken");
+    return accessToken ? { accessToken, email: sessionStorage.getItem("parentEmail") || "" } : null;
+  });
+  const [accountReady, setAccountReady] = useState(() => !sessionStorage.getItem("accessToken"));
+  const [siteSettings, setSiteSettings] = useState(() => {
+    try {
+      return { compact: false, reduceMotion: false, ...JSON.parse(localStorage.getItem("siteSettings") || "{}") };
+    } catch { return { compact: false, reduceMotion: false }; }
+  });
   const [numberOfChildren, setNumberOfChildren] = useState(1);
 
   const [savedChildren, setSavedChildren] = useState([]);
@@ -32,20 +44,73 @@ export default function App() {
   const [historyChild, setHistoryChild] = useState(null);
   const [treatmentChild, setTreatmentChild] = useState(null);
   const [foodDiaryChild, setFoodDiaryChild] = useState(null);
+  const [foodDiaryDate, setFoodDiaryDate] = useState(null);
   const [treatmentVersionId] = useState(() => {
     const id = new URLSearchParams(window.location.search).get("versionId");
     return id ? Number(id) : null;
   });
 
+  useEffect(() => {
+    localStorage.setItem("siteSettings", JSON.stringify(siteSettings));
+    document.documentElement.dataset.compact = String(siteSettings.compact);
+    document.documentElement.dataset.reduceMotion = String(siteSettings.reduceMotion);
+  }, [siteSettings]);
+
+  useEffect(() => {
+    const accessToken = parent?.accessToken;
+    if (!accessToken) { setAccountReady(true); return undefined; }
+    let active = true;
+    setAccountReady(false);
+    apiRequest("/api/account/me", { token: accessToken }).then(account => {
+      if (!active) return;
+      setParent(current => current?.accessToken === accessToken ? { ...current, ...account } : current);
+      setAccountReady(true);
+      setCurrentPage(current => {
+        if (current !== "babyList") return current;
+        if (account.roles.includes("Admin")) return "adminDashboard";
+        if (account.roles.includes("HealthcareProfessional")) return "medicalDashboard";
+        return "babyList";
+      });
+    }).catch(error => {
+      console.error("Unable to load account role:", error);
+      if (!active) return;
+      sessionStorage.removeItem("accessToken");
+      sessionStorage.removeItem("parentEmail");
+      setParent(null);
+      setCurrentPage("login");
+      setAccountReady(true);
+    });
+    return () => { active = false; };
+  }, [parent?.accessToken]);
+
+  const signOut = () => {
+    sessionStorage.removeItem("accessToken");
+    sessionStorage.removeItem("parentEmail");
+    setParent(null);
+    setCurrentPage("login");
+  };
+
+  const authenticated = Boolean(parent?.accessToken || sessionStorage.getItem("accessToken"));
+
   return (
     <div className="App">
+      {authenticated && accountReady && !["reportView", "treatmentVersion"].includes(currentPage) && (
+        <AppNavigation
+          currentPage={currentPage}
+          email={parent?.email || ""}
+          displayName={parent?.displayName || ""}
+          role={parent?.roles?.includes("Admin") ? "Admin" : parent?.roles?.includes("HealthcareProfessional") ? "HealthcareProfessional" : "Parent"}
+          token={parent?.accessToken}
+          onNavigate={setCurrentPage}
+          onSignOut={signOut}
+        />
+      )}
       {currentPage === "reportView" && (
   <ReportVersionPage />
 )}
     
       {currentPage === "login" && (
   <Stranica
-    onSignUpClick={() => setCurrentPage("register")}
     onSignInClick={(parentData) => {
       setParent(parentData);
       setCurrentPage("babyList");
@@ -53,18 +118,7 @@ export default function App() {
   />
 )}
 
-{currentPage === "register" && (
-  <RegisterPage
-    onBack={() => setCurrentPage("login")}
-    onRegisterSuccess={(parentData) => {
-      setParent(parentData);
-      setNumberOfChildren(1);
-      setCurrentPage("childRegistration");
-    }}
-  />
-)}
-
-      {currentPage === "babyList" && (
+      {accountReady && currentPage === "babyList" && (
         <BabiesPage
           token={parent?.accessToken}
           onSelectBaby={(baby) => {
@@ -89,6 +143,7 @@ export default function App() {
           }}
           onOpenFoodDiary={(baby) => {
             setFoodDiaryChild(baby);
+            setFoodDiaryDate(null);
             setCurrentPage("foodDiary");
           }}
           onAddBaby={() => {
@@ -98,8 +153,38 @@ export default function App() {
         />
       )}
 
+      {accountReady && currentPage === "profile" && authenticated && (
+        <ProfilePage email={parent?.email || ""} displayName={parent?.displayName} role={parent?.roles?.includes("HealthcareProfessional") ? "HealthcareProfessional" : parent?.roles?.includes("Admin") ? "Admin" : "Parent"} token={parent?.accessToken} onGoHome={() => setCurrentPage("babyList")} onDisplayNameChange={displayName => setParent(current => ({ ...current, displayName }))} />
+      )}
 
-      {currentPage === "childRegistration" && (
+      {accountReady && currentPage === "settings" && authenticated && (
+        <SettingsPage settings={siteSettings} onChange={setSiteSettings} />
+      )}
+
+      {accountReady && currentPage === "about" && authenticated && <AboutPage />}
+
+      {accountReady && currentPage === "adminDashboard" && parent?.roles?.includes("Admin") && (
+        <AdminDashboard token={parent.accessToken} />
+      )}
+
+      {accountReady && currentPage === "medicalDashboard" && parent?.roles?.includes("HealthcareProfessional") && (
+        <MedicalDashboard token={parent.accessToken} />
+      )}
+
+      {accountReady && currentPage === "medicalAccess" && parent?.roles?.includes("Parent") && (
+        <MedicalAccessPage token={parent.accessToken} />
+      )}
+
+      {accountReady && currentPage === "notifications" && parent?.roles?.includes("Parent") && (
+        <ParentNotificationsPage token={parent.accessToken} onOpenDiary={request => {
+          setFoodDiaryChild({ babyId: request.babyId, name: request.childName });
+          setFoodDiaryDate(request.requestedDate);
+          setCurrentPage("foodDiary");
+        }} />
+      )}
+
+
+      {accountReady && currentPage === "childRegistration" && (
         <ThirdPage
           numChildren={numberOfChildren}
           token={parent?.accessToken}
@@ -110,7 +195,7 @@ export default function App() {
         />
       )}
 
-      {currentPage === "selection" && savedChildren[currentChildIndex] && (
+      {accountReady && currentPage === "selection" && savedChildren[currentChildIndex] && (
         <SelectionPage
           key={savedChildren[currentChildIndex].babyId}
           babyId={savedChildren[currentChildIndex].babyId}
@@ -123,7 +208,7 @@ export default function App() {
         />
       )}
 
-      {currentPage === "details" && savedChildren[currentChildIndex] && (
+      {accountReady && currentPage === "details" && savedChildren[currentChildIndex] && (
         <SymptomDetails
           key={savedChildren[currentChildIndex].babyId}
           babyId={savedChildren[currentChildIndex].babyId}
@@ -142,7 +227,7 @@ export default function App() {
         />
       )}
 
-      {currentPage === "treatmentSelection" && savedChildren[currentChildIndex] && (
+      {accountReady && currentPage === "treatmentSelection" && savedChildren[currentChildIndex] && (
         <TreatmentSelectionPage
           key={savedChildren[currentChildIndex].babyId}
           child={savedChildren[currentChildIndex]}
@@ -154,7 +239,7 @@ export default function App() {
         />
       )}
 
-      {currentPage === "treatmentDetails" && savedChildren[currentChildIndex] && (
+      {accountReady && currentPage === "treatmentDetails" && savedChildren[currentChildIndex] && (
         <TreatmentDetails
           key={savedChildren[currentChildIndex].babyId}
           child={savedChildren[currentChildIndex]}
@@ -166,7 +251,7 @@ export default function App() {
         />
       )}
 
-      {currentPage === "treatmentHistory" && treatmentChild && (
+      {accountReady && currentPage === "treatmentHistory" && treatmentChild && (
         <TreatmentHistory
           child={treatmentChild}
           onBack={() => setCurrentPage("babyList")}
@@ -198,10 +283,12 @@ export default function App() {
         />
       )}
 
-      {currentPage === "foodDiary" && foodDiaryChild && (
+      {accountReady && currentPage === "foodDiary" && foodDiaryChild && (
         <FoodDiaryPage
           child={foodDiaryChild}
           token={parent?.accessToken}
+          initialDate={foodDiaryDate}
+          canFulfillRequests={parent?.roles?.includes("Parent")}
           onBack={() => setCurrentPage("babyList")}
         />
       )}

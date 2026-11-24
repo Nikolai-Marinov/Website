@@ -1,9 +1,10 @@
 
 import React, { useEffect, useState } from 'react';
 import './styles.css';
+import { API_BASE_URL } from './api.js';
 
-const API_URL = 'http://localhost:8080/api/symptom-types';
-const TODAY_URL = 'http://localhost:8080/api/daily-symptom-reports/today';
+const API_URL = `${API_BASE_URL}/api/symptom-types`;
+const TODAY_URL = `${API_BASE_URL}/api/daily-symptom-reports/today`;
 
 export default function SelectionPage({ onStart, onBack, babyId, child }) {
   const [symptoms, setSymptoms] = useState([]);

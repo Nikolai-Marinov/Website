@@ -1,7 +1,8 @@
 
 import React, { useEffect, useState } from "react";
 import "./ReportVersionPage.css";
-const API_URL = "http://localhost:8080/api/daily-symptom-reports";
+import { API_BASE_URL } from './api.js';
+const API_URL = `${API_BASE_URL}/api/daily-symptom-reports`;
 
 
 function escapeHtml(value) {

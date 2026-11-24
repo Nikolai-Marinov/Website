@@ -28,12 +28,17 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_HTTP_PORTS: 8080
+      CLOUDINARY_URL: ${CLOUDINARY_URL:-}
+      # Set ADMIN_EMAIL to an existing account to promote it. Set ADMIN_PASSWORD too to create a new initial admin.
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=Proekt_Database;Username=postgres;Password=ChangeThisDockerPassword123!"
     ports:
       - "8080:8080"
     volumes:
       - uploads_data:/app/uploads
       - food_diary_files_data:/app/food-diary-files
+      - data_protection_keys:/app/data-protection-keys
     depends_on:
       db:
         condition: service_healthy
@@ -42,3 +47,4 @@ volumes:
   postgres_data:
   uploads_data:
   food_diary_files_data:
+  data_protection_keys:

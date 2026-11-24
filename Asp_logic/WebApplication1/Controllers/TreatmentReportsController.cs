@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Data;
 using WebApplication1.Models;
+using WebApplication1.Services;
 
 namespace WebApplication1.Controllers;
 
@@ -26,17 +27,19 @@ public class TreatmentReportsController : ControllerBase
 
     private readonly ApplicationDbContext _context;
     private readonly string _filesDirectory;
+    private readonly CloudinaryMediaStorage _mediaStorage;
 
-    public TreatmentReportsController(ApplicationDbContext context, IWebHostEnvironment environment)
+    public TreatmentReportsController(ApplicationDbContext context, IWebHostEnvironment environment, CloudinaryMediaStorage mediaStorage)
     {
         _context = context;
         _filesDirectory = Path.Combine(environment.ContentRootPath, "uploads", "treatment-files");
+        _mediaStorage = mediaStorage;
     }
 
     [HttpGet("{babyId:int}")]
     public async Task<IActionResult> GetHistory(int babyId)
     {
-        if (!await OwnsBaby(babyId))
+        if (!await CanViewBaby(babyId))
             return NotFound();
 
         var reports = await _context.TreatmentReports
@@ -68,7 +71,7 @@ public class TreatmentReportsController : ControllerBase
             .AsNoTracking()
             .FirstOrDefaultAsync(report => report.TreatmentReportId == versionId);
 
-        if (reference is null || !await OwnsBaby(reference.BabyId))
+        if (reference is null || !await CanViewBaby(reference.BabyId))
             return NotFound();
 
         var reports = await _context.TreatmentReports
@@ -159,6 +162,8 @@ public class TreatmentReportsController : ControllerBase
 
         if (totalFiles > MaxFilesPerSave)
             return BadRequest(new { message = "Можете да прикачите общо до 10 файла към един отчет." });
+        if (totalFiles > 0 && !_mediaStorage.IsConfigured)
+            return StatusCode(503, new { message = "Cloudinary не е настроен. Качването на файлове ще бъде налично след конфигурирането му." });
 
         var treatmentIds = request.Treatments.Select(item => item.TreatmentId).ToArray();
         var treatments = await _context.Treatments
@@ -190,9 +195,8 @@ public class TreatmentReportsController : ControllerBase
                 if (question.IsRequired && string.IsNullOrWhiteSpace(answer.AnswerValue))
                     return BadRequest(new { message = $"Моля, попълнете: {question.QuestionText}" });
 
-                if ((question.AnswerType == "dropdown" || question.AnswerType == "radio") &&
-                    !string.IsNullOrWhiteSpace(answer.AnswerValue) &&
-                    !question.Options.Contains(answer.AnswerValue))
+                if (!QuestionChoiceCatalog.IsValidAnswer(
+                    question.QuestionId, true, question.AnswerType, question.Options, answer.AnswerValue))
                 {
                     return BadRequest(new { message = $"Изберете валиден отговор за: {question.QuestionText}" });
                 }
@@ -214,8 +218,6 @@ public class TreatmentReportsController : ControllerBase
                 return BadRequest(new { message = "Попълнете всички задължителни полета и прикачете необходимите файлове." });
         }
 
-        Directory.CreateDirectory(_filesDirectory);
-        var createdFilePaths = new List<string>();
         await using var transaction = await _context.Database.BeginTransactionAsync();
         try
         {
@@ -239,18 +241,14 @@ public class TreatmentReportsController : ControllerBase
                 for (var index = 0; index < submitted.Files.Count; index++)
                 {
                     var file = submitted.Files[index];
-                    var extension = Path.GetExtension(Path.GetFileName(file.FileName));
-                    var storedFileName = $"{Guid.NewGuid():N}{extension}";
-                    var path = Path.Combine(_filesDirectory, storedFileName);
-                    createdFilePaths.Add(path);
-
-                    await using (var stream = System.IO.File.Create(path))
-                        await file.CopyToAsync(stream);
+                    var cloudAsset = await _mediaStorage.UploadAsync(file, "treatments");
 
                     report.Files.Add(new TreatmentReportFile
                     {
                         FileName = Path.GetFileName(file.FileName),
-                        StoredFileName = storedFileName,
+                        StoredFileName = "",
+                        StorageUrl = cloudAsset.SecureUrl,
+                        StoragePublicId = cloudAsset.PublicId,
                         ContentType = file.ContentType,
                         FileSize = file.Length,
                         UploadedAt = recordedAt
@@ -273,12 +271,6 @@ public class TreatmentReportsController : ControllerBase
         }
         catch
         {
-            foreach (var path in createdFilePaths)
-            {
-                if (System.IO.File.Exists(path))
-                    System.IO.File.Delete(path);
-            }
-
             throw;
         }
     }
@@ -291,8 +283,14 @@ public class TreatmentReportsController : ControllerBase
             .Include(item => item.TreatmentReport)
             .FirstOrDefaultAsync(item => item.FileId == fileId);
 
-        if (file?.TreatmentReport is null || !await OwnsBaby(file.TreatmentReport.BabyId))
+        if (file?.TreatmentReport is null || !await CanViewBaby(file.TreatmentReport.BabyId))
             return NotFound();
+
+        if (!string.IsNullOrWhiteSpace(file.StorageUrl) && !string.IsNullOrWhiteSpace(file.StoragePublicId))
+        {
+            var cloudBytes = await _mediaStorage.DownloadAsync(file.StoragePublicId, file.StorageUrl, file.ContentType);
+            return File(cloudBytes, file.ContentType, enableRangeProcessing: false);
+        }
 
         var path = Path.Combine(_filesDirectory, file.StoredFileName);
         if (!System.IO.File.Exists(path))
@@ -303,9 +301,21 @@ public class TreatmentReportsController : ControllerBase
 
     private async Task<bool> OwnsBaby(int babyId)
     {
+        if (User.IsInRole("Admin")) return true;
         var parentId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         return !string.IsNullOrEmpty(parentId) && await _context.Babies.AnyAsync(baby =>
             baby.BabyId == babyId && baby.ParentId == parentId);
+    }
+
+    private async Task<bool> CanViewBaby(int babyId)
+    {
+        if (await OwnsBaby(babyId)) return true;
+        if (!User.IsInRole("HealthcareProfessional")) return false;
+        var professionalId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(professionalId)) return false;
+        return await _context.HealthcareAccessGrants.AnyAsync(grant =>
+            grant.HealthcareProfessionalId == professionalId &&
+            _context.Babies.Any(baby => baby.BabyId == babyId && baby.ParentId == grant.ParentId));
     }
 
     private static bool IsMediaQuestion(TreatmentQuestion question)

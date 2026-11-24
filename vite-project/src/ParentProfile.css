@@ -1,0 +1,22 @@
+.parentNameForm {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px
+}
+
+.parentNameForm label {
+    display: grid;
+    gap: 6px;
+    color: var(--theme-muted);
+    font-size: .9rem;
+    font-weight: 700
+}
+
+.parentNameForm input {
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid var(--theme-border);
+    border-radius: 11px;
+    background: #fff;
+    color: var(--theme-ink)
+}.parentCreateCompact{max-width:none;margin:24px 0 0;padding:20px;border-color:var(--theme-border);box-shadow:none}.parentCreateCompact .accountCardTitle h2{font-size:1.2rem}

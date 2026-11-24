@@ -38,6 +38,9 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>
     public DbSet<TreatmentReportFile> TreatmentReportFiles => Set<TreatmentReportFile>();
     public DbSet<FoodDiaryEntry> FoodDiaryEntries => Set<FoodDiaryEntry>();
     public DbSet<FoodDiaryFile> FoodDiaryFiles => Set<FoodDiaryFile>();
+    public DbSet<HealthcareAccessGrant> HealthcareAccessGrants => Set<HealthcareAccessGrant>();
+    public DbSet<ParentProfile> ParentProfiles => Set<ParentProfile>();
+    public DbSet<FoodDiaryRequest> FoodDiaryRequests => Set<FoodDiaryRequest>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -63,6 +66,49 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>
 
         builder.Entity<FoodDiaryEntry>()
             .HasIndex(e => new { e.BabyId, e.EntryDate });
+
+        builder.Entity<HealthcareAccessGrant>()
+            .HasOne(g => g.Parent)
+            .WithMany()
+            .HasForeignKey(g => g.ParentId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<HealthcareAccessGrant>()
+            .HasOne(g => g.HealthcareProfessional)
+            .WithMany()
+            .HasForeignKey(g => g.HealthcareProfessionalId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<HealthcareAccessGrant>()
+            .HasIndex(g => new { g.ParentId, g.HealthcareProfessionalId })
+            .IsUnique();
+
+        builder.Entity<ParentProfile>()
+            .HasOne(profile => profile.User)
+            .WithOne()
+            .HasForeignKey<ParentProfile>(profile => profile.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<FoodDiaryRequest>()
+            .HasOne(request => request.Baby)
+            .WithMany()
+            .HasForeignKey(request => request.BabyId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<FoodDiaryRequest>()
+            .HasOne(request => request.Parent)
+            .WithMany()
+            .HasForeignKey(request => request.ParentId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<FoodDiaryRequest>()
+            .HasOne(request => request.HealthcareProfessional)
+            .WithMany()
+            .HasForeignKey(request => request.HealthcareProfessionalId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<FoodDiaryRequest>()
+            .HasIndex(request => new { request.BabyId, request.RequestedDate, request.Status });
 
         builder.Entity<Symptom>()
             .HasOne(s => s.Baby)

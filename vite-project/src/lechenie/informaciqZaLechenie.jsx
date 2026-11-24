@@ -1,8 +1,9 @@
 
 import React, { useEffect, useState } from 'react';
 import '../styles.css';
+import { API_BASE_URL } from '../api.js';
 
-const API_BASE = 'http://localhost:8080/api';
+const API_BASE = `${API_BASE_URL}/api`;
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const MAX_FILES = 10;
 

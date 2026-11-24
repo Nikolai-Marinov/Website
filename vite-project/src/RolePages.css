@@ -1,0 +1,402 @@
+.rolePage {
+    min-height: calc(100vh - 78px);
+    width: min(100%, 1100px);
+    margin: 0 auto;
+    padding: clamp(26px, 5vw, 58px) 20px 70px;
+    color: var(--theme-ink)
+}
+
+.rolePageHeader {
+    text-align: center;
+    margin: 0 auto 28px
+}
+
+.rolePageHeader h1 {
+    margin: 8px 0;
+    font: 700 clamp(2rem, 4vw, 3rem)/1.2 "Playfair Display", Georgia, serif;
+    color: var(--theme-rose-dark)
+}
+
+.rolePageHeader p {
+    margin: 0;
+    color: var(--theme-muted)
+}
+
+.roleEyebrow {
+    color: var(--theme-sage);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .15em
+}
+
+.roleCard,
+.roleEmpty {
+    margin: 0 0 16px;
+    padding: clamp(19px, 3vw, 28px);
+    border: 1px solid var(--theme-border);
+    border-radius: 21px;
+    background: rgba(255, 253, 251, .95);
+    box-shadow: var(--theme-shadow)
+}
+
+.roleCard h2 {
+    margin: 0 0 12px;
+    font: 700 1.35rem "Playfair Display", Georgia, serif
+}
+
+.roleStatGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 18px
+}
+
+.roleStatCard {
+    display: grid;
+    gap: 5px;
+    padding: 17px;
+    border: 1px solid var(--theme-border);
+    border-radius: 17px;
+    background: #fffdfb;
+    box-shadow: var(--theme-shadow)
+}
+
+.roleStatCard span {
+    color: var(--theme-rose)
+}
+
+.roleStatCard small {
+    color: var(--theme-muted)
+}
+
+.roleStatCard strong {
+    font: 700 1.8rem "Playfair Display", Georgia, serif
+}
+
+.roleColumns {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 16px
+}
+
+.roleCardHeading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--theme-rose-dark)
+}
+
+.roleCardHeading h2,
+.roleCardHeading h3 {
+    margin: 0;
+    color: inherit;
+    font: 700 1.2rem "Playfair Display", Georgia, serif
+}
+
+.roleCardHeading small {
+    margin-left: auto;
+    color: var(--theme-muted);
+    font-size: .82rem
+}
+
+.roleMuted {
+    color: var(--theme-muted);
+    font-size: .93rem
+}
+
+.roleForm {
+    display: grid;
+    gap: 13px
+}
+
+.roleForm label {
+    display: grid;
+    gap: 5px;
+    font-weight: 700
+}
+
+.roleForm input,
+.roleInlineForm input,
+.roleTable select {
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid var(--theme-border);
+    border-radius: 11px;
+    background: #fff;
+    color: var(--theme-ink)
+}
+
+.rolePrimary,
+.roleDanger {
+    min-height: 43px;
+    padding: 9px 15px;
+    border: 0;
+    border-radius: 11px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.rolePrimary {
+    background: var(--theme-rose);
+    color: white
+}
+
+.rolePrimary:hover {
+    background: var(--theme-rose-dark)
+}
+
+.roleDanger {
+    background: #f9e9e8;
+    color: #9f3f49
+}
+
+.roleDanger:hover {
+    background: #f2d7d5
+}
+
+.roleRoleInfo ul {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0
+}
+
+.roleRoleInfo li {
+    display: grid;
+    gap: 3px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0e7e3
+}
+
+.roleRoleInfo li span {
+    color: var(--theme-muted);
+    font-size: .89rem
+}
+
+.roleTableWrap {
+    overflow: auto
+}
+
+.roleTable {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 540px
+}
+
+.roleTable th,
+.roleTable td {
+    padding: 11px 9px;
+    border-bottom: 1px solid #f0e7e3;
+    text-align: left;
+    font-size: .9rem
+}
+
+.roleTable th {
+    color: var(--theme-muted);
+    font-size: .8rem
+}
+
+.roleTable select {
+    min-height: 38px
+}
+
+.roleError,
+.roleSuccess {
+    padding: 10px 14px;
+    border-radius: 11px
+}
+
+.roleError {
+    background: #fff0ef;
+    color: #a32638
+}
+
+.roleSuccess {
+    background: #eef7ef;
+    color: #347148
+}
+
+.roleEmpty {
+    text-align: center;
+    padding: 50px 24px;
+    color: var(--theme-muted)
+}
+
+.roleEmpty svg {
+    color: var(--theme-sage)
+}
+
+.roleEmpty h2 {
+    color: var(--theme-rose-dark);
+    font: 700 1.45rem "Playfair Display", Georgia, serif
+}
+
+.roleEmpty p {
+    max-width: 550px;
+    margin: auto
+}
+
+.medicalPatient>header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px
+}
+
+.medicalPatient>header h2 {
+    margin: 3px 0
+}
+
+.patientMeta {
+    display: grid;
+    text-align: right;
+    gap: 3px;
+    color: var(--theme-muted);
+    font-size: .86rem
+}
+
+.medicalReport {
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid var(--theme-border)
+}
+
+.medicalSymptom {
+    margin-top: 14px;
+    padding: 15px;
+    border-radius: 15px;
+    background: #faf5f2
+}
+
+.medicalSymptom h4 {
+    margin: 0 0 10px;
+    color: var(--theme-rose-dark);
+    font: 700 1.05rem "Playfair Display", Georgia, serif
+}
+
+.medicalSymptom dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px
+}
+
+.medicalSymptom dl div {
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: white
+}
+
+.medicalSymptom dt {
+    color: var(--theme-muted);
+    font-size: .8rem
+}
+
+.medicalSymptom dd {
+    margin: 2px 0 0;
+    font-weight: 700
+}
+
+.medicalFiles {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px
+}
+
+.medicalFiles a {
+    width: 145px;
+    height: 110px
+}
+
+.medicalFiles img,
+.medicalFiles video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--theme-border)
+}
+
+.medicalTreatment {
+    display: grid;
+    gap: 5px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0e7e3
+}
+
+.medicalTreatment small {
+    color: var(--theme-muted)
+}
+
+.medicalTreatment p {
+    margin: 0;
+    font-size: .9rem
+}
+
+.roleInlineForm {
+    display: flex;
+    gap: 10px
+}
+
+.roleInlineForm input {
+    flex: 1
+}
+
+.grantRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0e7e3
+}
+
+.grantRow div {
+    display: grid;
+    gap: 4px
+}
+
+.grantRow small {
+    color: var(--theme-muted)
+}
+
+@media(max-width:760px) {
+    .roleStatGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .roleColumns {
+        grid-template-columns: 1fr
+    }
+
+    .roleCardHeading {
+        flex-wrap: wrap
+    }
+
+    .roleCardHeading small {
+        width: 100%;
+        margin: 4px 0 0
+    }
+
+    .medicalPatient>header {
+        align-items: flex-start;
+        flex-direction: column
+    }
+
+    .patientMeta {
+        text-align: left
+    }
+
+    .medicalSymptom dl {
+        grid-template-columns: 1fr
+    }
+
+    .roleInlineForm {
+        flex-direction: column
+    }
+
+    .grantRow {
+        align-items: flex-start;
+        flex-direction: column
+    }
+}.medicalFoodEntry{padding:16px 0;border-top:1px solid #eee1dc}.medicalFoodEntry>header{display:flex;justify-content:space-between;gap:12px}.medicalFoodEntry>header small{display:block;margin-top:5px;color:#716671}.medicalFoodEntry dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.medicalFoodEntry dl div{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:9px;background:#f8f1ee}.medicalFoodEntry dt{color:#706571}.medicalFoodEntry dd{margin:0;text-align:right;font-weight:700}.medicalFoodEntry .medicalFiles{margin-top:12px}@media(max-width:600px){.medicalFoodEntry dl{grid-template-columns:1fr}}
+.medicalHistoryVersion{padding:14px 0;border-top:1px solid #eadbd5}.medicalHistoryVersion>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#914553}.medicalHistoryVersion>header small{color:#716671}.medicalHistoryVersion .medicalSymptom,.medicalHistoryVersion .medicalTreatment{padding:12px 0;border-top:1px dashed #eee1dc}.medicalHistoryVersion .medicalFiles a{display:block;width:min(220px,45%);height:150px}.medicalHistoryVersion .medicalFiles img,.medicalHistoryVersion .medicalFiles video{width:100%;height:100%;object-fit:contain;border:1px solid #eadbd5;border-radius:10px;background:#fff}

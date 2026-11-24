@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Data;
 using WebApplication1.Models;
+using WebApplication1.Services;
 
 namespace WebApplication1.Controllers;
 
@@ -15,13 +16,16 @@ public class DailySymptomReportsController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
     private readonly IWebHostEnvironment _environment;
+    private readonly CloudinaryMediaStorage _mediaStorage;
 
     public DailySymptomReportsController(
         ApplicationDbContext context,
-        IWebHostEnvironment environment)
+        IWebHostEnvironment environment,
+        CloudinaryMediaStorage mediaStorage)
     {
         _context = context;
         _environment = environment;
+        _mediaStorage = mediaStorage;
     }
 
 
@@ -29,7 +33,7 @@ public class DailySymptomReportsController : ControllerBase
     [HttpGet("today/{babyId:int}")]
     public async Task<IActionResult> GetToday(int babyId)
     {
-        if (!await OwnsBaby(babyId))
+        if (!await CanViewBaby(babyId))
             return NotFound();
 
         var today = GetSofiaDate();
@@ -126,10 +130,8 @@ public class DailySymptomReportsController : ControllerBase
                     return BadRequest(
                         "A required question has not been answered.");
 
-                if (!string.IsNullOrWhiteSpace(value) &&
-                    (question.AnswerType == "dropdown" ||
-                     question.AnswerType == "radio") &&
-                    !question.Options.Contains(value))
+                if (!QuestionChoiceCatalog.IsValidAnswer(
+                    question.QuestionId, false, question.AnswerType, question.Options, value))
                 {
                     return BadRequest("An answer contains an invalid option.");
                 }
@@ -165,6 +167,9 @@ public class DailySymptomReportsController : ControllerBase
                         "Each file must be larger than 0 and no larger than 20 MB.");
             }
         }
+
+        if (request.Symptoms.Any(symptom => symptom.Files?.Count > 0) && !_mediaStorage.IsConfigured)
+            return StatusCode(503, new { message = "Cloudinary не е настроен. Качването на файлове ще бъде налично след конфигурирането му." });
 
         var today = GetSofiaDate();
         var now = DateTime.UtcNow;
@@ -247,36 +252,17 @@ public class DailySymptomReportsController : ControllerBase
                 if (files.Count == 0)
                     continue;
 
-                var uploadFolder = Path.Combine(
-                    _environment.ContentRootPath,
-                    "uploads");
-
-                Directory.CreateDirectory(uploadFolder);
-
                 foreach (var file in files)
                 {
-                    var extension = Path.GetExtension(file.FileName)
-                        .ToLowerInvariant();
-
-                    var storedFileName = $"{Guid.NewGuid():N}{extension}";
-                    var filePath = Path.Combine(
-                        uploadFolder,
-                        storedFileName);
-
-                    await using (var stream = new FileStream(
-                        filePath,
-                        FileMode.CreateNew))
-                    {
-                        await file.CopyToAsync(stream);
-                    }
-
-                    savedPaths.Add(filePath);
+                    var cloudAsset = await _mediaStorage.UploadAsync(file, "symptoms");
 
                     fileRecords.Add(new SymptomReportVersionFile
                     {
                         VersionSymptomId = versionSymptom.VersionSymptomId,
                         FileName = Path.GetFileName(file.FileName),
-                        StoredFileName = storedFileName,
+                        StoredFileName = string.Empty,
+                        StorageUrl = cloudAsset.SecureUrl,
+                        StoragePublicId = cloudAsset.PublicId,
                         ContentType = file.ContentType,
                         FileSize = file.Length,
                         UploadedAt = DateTime.UtcNow
@@ -369,32 +355,24 @@ public class DailySymptomReportsController : ControllerBase
                 return BadRequest("Each file must be larger than 0 and no larger than 20 MB.");
         }
 
-        var uploadFolder = Path.Combine(_environment.ContentRootPath, "uploads");
-        Directory.CreateDirectory(uploadFolder);
+        if (!_mediaStorage.IsConfigured)
+            return StatusCode(503, new { message = "Cloudinary не е настроен. Качването на файлове ще бъде налично след конфигурирането му." });
 
-        var savedPaths = new List<string>();
         var records = new List<SymptomReportVersionFile>();
 
         try
         {
             foreach (var file in files)
             {
-                var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
-                var storedFileName = $"{Guid.NewGuid():N}{extension}";
-                var filePath = Path.Combine(uploadFolder, storedFileName);
-
-                await using (var stream = new FileStream(filePath, FileMode.CreateNew))
-                {
-                    await file.CopyToAsync(stream);
-                }
-
-                savedPaths.Add(filePath);
+                var cloudAsset = await _mediaStorage.UploadAsync(file, "symptoms");
 
                 records.Add(new SymptomReportVersionFile
                 {
                     VersionSymptomId = versionSymptomId,
                     FileName = Path.GetFileName(file.FileName),
-                    StoredFileName = storedFileName,
+                    StoredFileName = string.Empty,
+                    StorageUrl = cloudAsset.SecureUrl,
+                    StoragePublicId = cloudAsset.PublicId,
                     ContentType = file.ContentType,
                     FileSize = file.Length,
                     UploadedAt = DateTime.UtcNow
@@ -406,12 +384,6 @@ public class DailySymptomReportsController : ControllerBase
         }
         catch
         {
-            foreach (var path in savedPaths)
-            {
-                if (System.IO.File.Exists(path))
-                    System.IO.File.Delete(path);
-            }
-
             throw;
         }
 
@@ -441,7 +413,7 @@ public class DailySymptomReportsController : ControllerBase
         if (symptom?.Version?.Report == null)
             return NotFound();
 
-        if (!await OwnsBaby(symptom.Version.Report.BabyId))
+        if (!await CanViewBaby(symptom.Version.Report.BabyId))
             return NotFound();
 
         var files = await _context.SymptomReportVersionFiles
@@ -475,8 +447,14 @@ public class DailySymptomReportsController : ControllerBase
         if (file?.VersionSymptom?.Version?.Report == null)
             return NotFound();
 
-        if (!await OwnsBaby(file.VersionSymptom.Version.Report.BabyId))
+        if (!await CanViewBaby(file.VersionSymptom.Version.Report.BabyId))
             return NotFound();
+
+        if (!string.IsNullOrWhiteSpace(file.StorageUrl) && !string.IsNullOrWhiteSpace(file.StoragePublicId))
+        {
+            var cloudBytes = await _mediaStorage.DownloadAsync(file.StoragePublicId, file.StorageUrl, file.ContentType);
+            return File(cloudBytes, file.ContentType, enableRangeProcessing: false);
+        }
 
         var uploadFolder = Path.Combine(
             _environment.ContentRootPath,
@@ -498,7 +476,7 @@ public class DailySymptomReportsController : ControllerBase
     [HttpGet("history/{babyId:int}")]
     public async Task<IActionResult> GetHistory(int babyId)
     {
-        if (!await OwnsBaby(babyId))
+        if (!await CanViewBaby(babyId))
             return NotFound();
 
         var reports = await _context.SymptomReports
@@ -546,7 +524,7 @@ public class DailySymptomReportsController : ControllerBase
         if (version == null || version.Report == null)
             return NotFound();
 
-        if (!await OwnsBaby(version.Report.BabyId))
+        if (!await CanViewBaby(version.Report.BabyId))
             return NotFound();
 
         var latestVersionNumber = await _context.SymptomReportVersions
@@ -565,6 +543,7 @@ public class DailySymptomReportsController : ControllerBase
 
     private async Task<bool> OwnsBaby(int babyId)
     {
+        if (User.IsInRole("Admin")) return true;
         var parentId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
         if (string.IsNullOrEmpty(parentId))
@@ -572,6 +551,17 @@ public class DailySymptomReportsController : ControllerBase
 
         return await _context.Babies.AnyAsync(b =>
             b.BabyId == babyId && b.ParentId == parentId);
+    }
+
+    private async Task<bool> CanViewBaby(int babyId)
+    {
+        if (await OwnsBaby(babyId)) return true;
+        if (!User.IsInRole("HealthcareProfessional")) return false;
+        var professionalId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(professionalId)) return false;
+        return await _context.HealthcareAccessGrants.AnyAsync(grant =>
+            grant.HealthcareProfessionalId == professionalId &&
+            _context.Babies.Any(baby => baby.BabyId == babyId && baby.ParentId == grant.ParentId));
     }
 
     private static DateOnly GetSofiaDate()

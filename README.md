@@ -8,8 +8,8 @@ Baby Tracker is a web application for parents to keep information about their ch
 
 ### Parent accounts and child profiles
 
-- Parents can create an account and sign in.
-- Parent accounts are created through the custom `/api/account/register-parent` endpoint and assigned the `Parent` role.
+- Parents sign in to accounts created by an administrator or medical professional.
+- Parent accounts are created through the authenticated `/api/account/register-parent` endpoint and assigned the `Parent` role.
 - After signing in, a parent can list their children and add a child with a name, date of birth, and gender.
 - The API associates children and their records with the authenticated parent. Requests for a child that does not belong to the signed-in parent are rejected or return not found.
 
@@ -45,7 +45,7 @@ Baby Tracker is a web application for parents to keep information about their ch
 | Database | PostgreSQL 16 | `docker-compose.yml` |
 | Container publishing | GitHub Actions and GitHub Container Registry (GHCR) | `.github/workflows/publish-api-image.yml` |
 
-At a high level, the browser calls the API; the API authenticates users, checks record ownership, and reads or writes data in PostgreSQL. Uploaded media is stored in API-side folders mounted as Docker volumes so it survives API container replacement.
+At a high level, the browser calls the API; the API authenticates users, checks record ownership, and reads or writes data in PostgreSQL. New symptom, treatment, and food diary media is uploaded to Cloudinary as authenticated assets. PostgreSQL stores each asset's Cloudinary URL and public ID with its file metadata; the API checks access permissions and proxies signed downloads. Legacy files remain available from the existing Docker volumes.
 
 ```text
 Browser (Vite, http://localhost:5173)
@@ -54,8 +54,8 @@ Browser (Vite, http://localhost:5173)
 ASP.NET Core API (http://localhost:8080)
           │                  │
           ▼                  ▼
-PostgreSQL             Media volumes
-localhost:5433         uploads / food diary files
+PostgreSQL             Cloudinary
+localhost:5433         authenticated image/video assets
 ```
 
 ## Requirements
@@ -82,6 +82,8 @@ cd Website
 If you already have the repository checked out, open a terminal in its root folder (the folder containing `docker-compose.yml`).
 
 ### 2. Start the database and API
+
+Create a Cloudinary account and copy `.env.example` to `.env` in the repository root. In `.env`, set `CLOUDINARY_URL` using the value from Cloudinary's API Keys page. Keep the API secret private and do not put it in frontend environment variables. If it is not configured, file uploads return a clear service-unavailable response; existing local media remains readable.
 
 Make sure Docker Desktop is running, then run this from the repository root:
 
@@ -151,6 +153,17 @@ dotnet run --urls http://localhost:8080
 ```
 
 The API applies database migrations on startup. Start the frontend using the steps above. The API CORS configuration currently permits `http://localhost:5173`.
+
+## Publish the app on Render
+
+The repository includes `render.yaml` for a Render Blueprint deployment. It creates a public static frontend, an ASP.NET API, and a managed PostgreSQL database. The frontend/API URLs and CORS origin are linked automatically. The API applies database migrations at startup and exposes `/health` for deployment health checks. The API and database use Render's free plans for an initial trial.
+
+1. Push this repository to GitHub and connect the repository to a Render account.
+2. In Render, create a new **Blueprint** and select this repository. Review the free service plans before applying them.
+3. Enter the `CLOUDINARY_URL` value from the Cloudinary dashboard when prompted. Enter `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` for the initial administrator account. These values are stored as service secrets and must not be committed to Git.
+4. Apply the Blueprint and wait for both services to deploy. Use the `babytracker-web` URL to open the app. The API URL is for service communication and health checks.
+
+The hosted database is new and starts empty; it does not copy data from your local Docker database. Render's free API can sleep after inactivity and take about a minute to wake. Its free PostgreSQL database expires 30 days after creation, is not backed up, and can be deleted after an additional 14-day grace period. Do not store long-term or irreplaceable child health records there; upgrade the database and arrange backups before relying on it. Treat child health records and uploaded media as sensitive information, and share the public URL only with intended users.
 
 ## Main API endpoints
 

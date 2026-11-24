@@ -25,6 +25,14 @@ public class SymptomReportFile
     [Column("stored_file_name")]
     public string StoredFileName { get; set; } = string.Empty;
 
+    [MaxLength(2048)]
+    [Column("storage_url")]
+    public string? StorageUrl { get; set; }
+
+    [MaxLength(512)]
+    [Column("storage_public_id")]
+    public string? StoragePublicId { get; set; }
+
     [Required]
     [MaxLength(100)]
     [Column("content_type")]

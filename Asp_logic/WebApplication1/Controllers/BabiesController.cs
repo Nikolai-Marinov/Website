@@ -10,7 +10,7 @@ namespace WebApplication1.Controllers;
 
 [ApiController]
 [Route("api/babies")]
-[Authorize]
+[Authorize(Roles = "Parent,Admin")]
 public class BabiesController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
@@ -30,9 +30,11 @@ public class BabiesController : ControllerBase
         if (parentId is null)
             return Unauthorized();
 
-        var babies = await _context.Babies
-            .AsNoTracking()
-            .Where(b => b.ParentId == parentId)
+        var query = _context.Babies.AsNoTracking();
+        if (!User.IsInRole("Admin"))
+            query = query.Where(b => b.ParentId == parentId);
+
+        var babies = await query
             .Select(b => new
             {
                 b.BabyId,

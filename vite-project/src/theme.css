@@ -251,6 +251,7 @@ h1, h2, h3 { color: var(--theme-ink); }
 .chipSelected, .chip.active { border-color: var(--theme-rose); background: var(--theme-rose); color: #fff; }
 .radioOuter { border-color: var(--theme-rose); }
 .radioInner { background: var(--theme-rose); }
+.radioItem input[type="radio"] { width: 18px; height: 18px; margin: 0; accent-color: var(--theme-rose); }
 .navigationRow, .nav-buttons { display: flex; gap: 12px; }
 
 /* Saved report view */

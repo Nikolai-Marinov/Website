@@ -5,6 +5,7 @@ import "./Fon.css";
 import { registerParent, loginParent } from "./api.js";
 
 export default function RegisterPage({ onRegisterSuccess, onBack }) {
+  const [parentName, setParentName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -27,7 +28,7 @@ export default function RegisterPage({ onRegisterSuccess, onBack }) {
     setLoading(true);
 
     try {
-      await registerParent(email, password);
+      await registerParent(parentName, email, password);
 
       // Log in immediately after successful registration.
       const data = await loginParent(email, password);
@@ -39,6 +40,7 @@ export default function RegisterPage({ onRegisterSuccess, onBack }) {
       }
 
       sessionStorage.setItem("accessToken", data.accessToken);
+      sessionStorage.setItem("parentEmail", email);
 
       if (onRegisterSuccess) {
         onRegisterSuccess({
@@ -69,6 +71,18 @@ export default function RegisterPage({ onRegisterSuccess, onBack }) {
         <h2>Създаване на родителски профил</h2>
 
         <form onSubmit={handleSubmit}>
+          <label htmlFor="parent-name">Име на родителя</label>
+          <input
+            id="parent-name"
+            type="text"
+            value={parentName}
+            onChange={(e) => setParentName(e.target.value)}
+            placeholder="Въведете име и фамилия"
+            maxLength={120}
+            autoComplete="name"
+            required
+          />
+
           <label htmlFor="register-email">Имейл</label>
           <input
             id="register-email"
