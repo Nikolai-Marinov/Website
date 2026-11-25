@@ -1,1 +1,0 @@
-The detailed project documentation and run instructions are in README.md.

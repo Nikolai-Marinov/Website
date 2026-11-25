@@ -234,3 +234,6 @@ C:\Users\PC1\Desktop\Proekt\Website\Asp_logic\WebApplication1\obj\Debug\net8.0\s
 C:\Users\PC1\Desktop\Proekt\Website\Asp_logic\WebApplication1\obj\Debug\net8.0\WebAppli.7D14BD69.Up2Date
 C:\Users\PC1\Desktop\Proekt\Website\Asp_logic\WebApplication1\obj\Debug\net8.0\WebApplication1.genruntimeconfig.cache
 C:\Users\PC1\Desktop\Proekt\Website\Asp_logic\WebApplication1\obj\Debug\net8.0\ref\WebApplication1.dll
+C:\Users\PC1\Desktop\Proekt\Website\Asp_logic\WebApplication1\obj\Debug\net8.0\WebApplication1.sourcelink.json
+C:\Users\PC1\Desktop\Proekt\Website\Asp_logic\WebApplication1\bin\Debug\net8.0\CloudinaryDotNet.dll
+C:\Users\PC1\Desktop\Proekt\Website\Asp_logic\WebApplication1\bin\Debug\net8.0\Newtonsoft.Json.dll
