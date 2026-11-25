@@ -11,10 +11,11 @@ public partial class AddEarSymptomFrequency : Migration
         migrationBuilder.Sql("""
             INSERT INTO symptom_questions
                 (question_id, symptom_type_id, question_text, answer_type, options, display_order, is_required)
-            VALUES
-                (65, 9, 'Честота', 'dropdown',
-                 ARRAY['Еднократно', 'Периодично', 'Няколко пъти дневно', 'Постоянно', 'Не мога да преценя']::text[],
-                 5, FALSE)
+            SELECT
+                65, 9, 'Честота', 'dropdown',
+                ARRAY['Еднократно', 'Периодично', 'Няколко пъти дневно', 'Постоянно', 'Не мога да преценя']::text[],
+                5, FALSE
+            WHERE EXISTS (SELECT 1 FROM symptom_types WHERE symptom_type_id = 9)
             ON CONFLICT (question_id) DO NOTHING;
             SELECT setval(pg_get_serial_sequence('symptom_questions', 'question_id'),
                           GREATEST((SELECT MAX(question_id) FROM symptom_questions), 1));
