@@ -26,13 +26,9 @@ services:
           name: babytracker-web
           type: web
           envVarKey: RENDER_EXTERNAL_URL
-      - key: GMAIL_CLIENT_ID
+      - key: EMAIL_SCRIPT_URL
         sync: false
-      - key: GMAIL_CLIENT_SECRET
-        sync: false
-      - key: GMAIL_REFRESH_TOKEN
-        sync: false
-      - key: GMAIL_SENDER_ADDRESS
+      - key: EMAIL_SCRIPT_SECRET
         sync: false
       - key: EMAIL_FROM_NAME
         value: Детско здраве

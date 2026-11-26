@@ -83,7 +83,7 @@ If you already have the repository checked out, open a terminal in its root fold
 
 ### 2. Start the database and API
 
-Copy `.env.example` to `.env` in the repository root. Set `CLOUDINARY_URL` from Cloudinary's API Keys page to enable uploads. Set `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, and `GMAIL_SENDER_ADDRESS` to enable email verification for accounts you create locally. These values are server-only secrets; keep them private and out of frontend variables. Without the Gmail OAuth settings, account creation is disabled; without Cloudinary, uploads return a clear service-unavailable response while existing media remains readable.
+Copy `.env.example` to `.env` in the repository root. Set `CLOUDINARY_URL` from Cloudinary's API Keys page to enable uploads. Set `EMAIL_SCRIPT_URL` and `EMAIL_SCRIPT_SECRET` to enable email verification for accounts you create locally. Keep the secret server-side and out of frontend variables. Without the email settings, account creation is disabled; without Cloudinary, uploads return a clear service-unavailable response while existing media remains readable.
 
 Make sure Docker Desktop is running, then run this from the repository root:
 
@@ -167,7 +167,7 @@ The hosted database is new and starts empty; it does not copy data from your loc
 
 ### Email confirmation
 
-New parent and medical-professional accounts require email confirmation before sign-in. The API sends mail through the Gmail API using the Gmail account authorized by its OAuth refresh token. Enable the Gmail API in a Google Cloud project, create OAuth credentials, authorize the `https://www.googleapis.com/auth/gmail.send` scope, and obtain a refresh token. Set `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, and `GMAIL_SENDER_ADDRESS` on the `babytracker-api` service in Render. The sender address must be the Gmail account that granted permission. Keep all OAuth values private. The Blueprint sets `PUBLIC_APP_URL` from the frontend service. If the Blueprint already exists, add the Gmail variables manually and redeploy the API. Existing accounts are marked confirmed by the migration so current users are not locked out.
+New parent and medical-professional accounts require email confirmation before sign-in. The API calls a Google Apps Script web app, which sends mail through the Gmail account that deployed the script. To set it up, create a script at [script.google.com](https://script.google.com), paste in `email-sender/Code.gs`, and add a long random secret as the `EMAIL_SCRIPT_SECRET` Script Property in Project Settings. Deploy it as a Web app that executes as you and allows access to anyone; the shared secret protects the endpoint. Authorize Gmail access when prompted, then copy the deployed `/exec` URL. Set `EMAIL_SCRIPT_URL` and the same `EMAIL_SCRIPT_SECRET` on the `babytracker-api` service in Render. For local Docker use, put those values in the root `.env`. Keep the shared secret private. The Blueprint sets `PUBLIC_APP_URL` from the frontend service. If the Blueprint already exists, add the email variables manually and redeploy the API. Existing accounts are marked confirmed by the migration so current users are not locked out.
 
 ## Main API endpoints
 

@@ -1,7 +1,6 @@
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Net.Http.Json;
-using System.Text.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 
@@ -13,81 +12,39 @@ public interface IAppEmailSender
     Task SendAsync(string address, string subject, string htmlBody, string textBody);
 }
 
-public sealed class GmailApiEmailSender(HttpClient httpClient, IConfiguration configuration) : IAppEmailSender
+public sealed class AppsScriptEmailSender(HttpClient httpClient, IConfiguration configuration) : IAppEmailSender
 {
-    private readonly string _clientId = configuration["GMAIL_CLIENT_ID"]?.Trim() ?? "";
-    private readonly string _clientSecret = configuration["GMAIL_CLIENT_SECRET"]?.Trim() ?? "";
-    private readonly string _refreshToken = configuration["GMAIL_REFRESH_TOKEN"]?.Trim() ?? "";
-    private readonly string _fromAddress = configuration["GMAIL_SENDER_ADDRESS"]?.Trim() ?? "";
+    private readonly string _scriptUrl = configuration["EMAIL_SCRIPT_URL"]?.Trim() ?? "";
+    private readonly string _scriptSecret = configuration["EMAIL_SCRIPT_SECRET"]?.Trim() ?? "";
     private readonly string _fromName = configuration["EMAIL_FROM_NAME"]?.Trim() ?? "Детско здраве";
 
     public bool IsConfigured =>
-        !string.IsNullOrWhiteSpace(_clientId) &&
-        !string.IsNullOrWhiteSpace(_clientSecret) &&
-        !string.IsNullOrWhiteSpace(_refreshToken) &&
-        !string.IsNullOrWhiteSpace(_fromAddress);
+        Uri.TryCreate(_scriptUrl, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps &&
+        !string.IsNullOrWhiteSpace(_scriptSecret);
 
     public async Task SendAsync(string address, string subject, string htmlBody, string textBody)
     {
         if (!IsConfigured)
             throw new InvalidOperationException("Настройките за изпращане на имейли не са попълнени.");
 
-        var accessToken = await GetAccessTokenAsync();
-        var encodedMessage = CreateRawMessage(address, subject, htmlBody, textBody);
-
-        using var request = new HttpRequestMessage(HttpMethod.Post, "https://gmail.googleapis.com/gmail/v1/users/me/messages/send");
-        request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", accessToken);
-        request.Content = JsonContent.Create(new { raw = encodedMessage });
-
-        using var response = await httpClient.SendAsync(request);
-        if (!response.IsSuccessStatusCode)
+        using var response = await httpClient.PostAsJsonAsync(_scriptUrl, new
         {
-            throw new InvalidOperationException("Gmail не прие имейла за потвърждение. Проверете OAuth настройките и разрешението gmail.send.");
-        }
-    }
-
-    private async Task<string> GetAccessTokenAsync()
-    {
-        using var response = await httpClient.PostAsync(
-            "https://oauth2.googleapis.com/token",
-            new FormUrlEncodedContent(new Dictionary<string, string>
-            {
-                ["client_id"] = _clientId,
-                ["client_secret"] = _clientSecret,
-                ["refresh_token"] = _refreshToken,
-                ["grant_type"] = "refresh_token"
-            }));
-
+            secret = _scriptSecret,
+            to = address,
+            subject,
+            textBody,
+            htmlBody,
+            senderName = _fromName
+        });
         if (!response.IsSuccessStatusCode)
-            throw new InvalidOperationException("Google OAuth не успя да издаде токен за изпращане на имейл.");
+            throw new InvalidOperationException("Google Apps Script не прие имейла за потвърждение.");
 
-        using var tokenResponse = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-        return tokenResponse.RootElement.GetProperty("access_token").GetString()
-            ?? throw new InvalidOperationException("Google OAuth върна празен токен за достъп.");
+        var result = await response.Content.ReadFromJsonAsync<AppsScriptEmailResult>();
+        if (result?.Ok != true)
+            throw new InvalidOperationException("Google Apps Script не успя да изпрати имейла за потвърждение.");
     }
 
-    private string CreateRawMessage(string recipient, string subject, string htmlBody, string textBody)
-    {
-        var boundary = $"alt_{Guid.NewGuid():N}";
-        var encodedName = Convert.ToBase64String(Encoding.UTF8.GetBytes(_fromName));
-        var encodedSubject = Convert.ToBase64String(Encoding.UTF8.GetBytes(subject));
-        var mime = new StringBuilder()
-            .Append("From: =?UTF-8?B?").Append(encodedName).Append("?= <").Append(_fromAddress).Append(">\r\n")
-            .Append("To: ").Append(recipient).Append("\r\n")
-            .Append("Subject: =?UTF-8?B?").Append(encodedSubject).Append("?=\r\n")
-            .Append("MIME-Version: 1.0\r\n")
-            .Append("Content-Type: multipart/alternative; boundary=\"").Append(boundary).Append("\"\r\n\r\n")
-            .Append("--").Append(boundary).Append("\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n")
-            .Append(Convert.ToBase64String(Encoding.UTF8.GetBytes(textBody))).Append("\r\n")
-            .Append("--").Append(boundary).Append("\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n")
-            .Append(Convert.ToBase64String(Encoding.UTF8.GetBytes(htmlBody))).Append("\r\n")
-            .Append("--").Append(boundary).Append("--");
-
-        return Convert.ToBase64String(Encoding.UTF8.GetBytes(mime.ToString()))
-            .TrimEnd('=')
-            .Replace('+', '-')
-            .Replace('/', '_');
-    }
+    private sealed record AppsScriptEmailResult(bool Ok);
 }
 
 public sealed class AccountEmailConfirmationService(
