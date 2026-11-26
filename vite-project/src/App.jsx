@@ -15,12 +15,15 @@ import TreatmentVersionPage from "./lechenie/TreatmentVersionPage.jsx";
 import FoodDiaryPage from "./FoodDiaryPage.jsx";
 import AppNavigation from "./AppNavigation.jsx";
 import { ProfilePage, SettingsPage, AboutPage } from "./AccountPages.jsx";
+import EmailConfirmationPage from "./EmailConfirmationPage.jsx";
 import { AdminDashboard, MedicalDashboard, MedicalAccessPage, ParentNotificationsPage } from "./RolePages.jsx";
 import { apiRequest } from "./api.js";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(
-    window.location.pathname === "/report-view"
+    new URLSearchParams(window.location.search).get("emailConfirmation") === "1"
+      ? "emailConfirmation"
+      : window.location.pathname === "/report-view"
       ? "reportView"
       : window.location.pathname === "/treatment-report-view"
         ? "treatmentVersion"
@@ -108,6 +111,10 @@ export default function App() {
       {currentPage === "reportView" && (
   <ReportVersionPage />
 )}
+
+      {currentPage === "emailConfirmation" && (
+        <EmailConfirmationPage onDone={() => setCurrentPage("login")} />
+      )}
     
       {currentPage === "login" && (
   <Stranica

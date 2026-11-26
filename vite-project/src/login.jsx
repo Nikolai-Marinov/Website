@@ -4,7 +4,7 @@ import { Eye, EyeOff } from "lucide-react";
 import shefkata from "./assets/shefkata.png";
 import desi from "./assets/desi.jpg";
 import "./Fon.css";
-import { loginParent } from "./api";
+import { apiRequest, loginParent } from "./api";
 
 export default function Login({ onSignInClick }) {
   const [email, setEmail] = useState("");
@@ -12,6 +12,9 @@ export default function Login({ onSignInClick }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [resendMessage, setResendMessage] = useState("");
+  const [resendError, setResendError] = useState("");
 
   const handleSignIn = async (e) => {
     e.preventDefault();
@@ -44,6 +47,21 @@ export default function Login({ onSignInClick }) {
       setError("Неуспешен вход. Проверете имейла и паролата си.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const resendConfirmation = async () => {
+    setResending(true); setResendMessage(""); setResendError("");
+    try {
+      const result = await apiRequest("/api/account/resend-confirmation", {
+        method: "POST",
+        body: JSON.stringify({ email: email.trim() })
+      });
+      setResendMessage(result.message);
+    } catch (err) {
+      setResendError(err.message);
+    } finally {
+      setResending(false);
     }
   };
 
@@ -97,6 +115,11 @@ export default function Login({ onSignInClick }) {
           <button type="submit" className="login-btn" disabled={loading}>
             {loading ? "Влизане..." : "Вход"}
           </button>
+          <button type="button" className="resend-confirmation-button" onClick={resendConfirmation} disabled={resending}>
+            {resending ? "Изпращане…" : "Не получихте имейла за потвърждение? Изпратете отново"}
+          </button>
+          {resendError && <p className="resend-confirmation-error" role="alert">{resendError}</p>}
+          {resendMessage && <p className="resend-confirmation-message" role="status">{resendMessage}</p>}
         </form>
 
       </div>

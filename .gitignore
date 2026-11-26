@@ -13,6 +13,7 @@ vite-project/dist/
 # .NET build output
 **/bin/
 **/obj/
+**/data-protection-keys/
 
 # Local editor/OS files
 .DS_Store

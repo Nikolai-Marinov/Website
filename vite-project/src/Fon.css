@@ -190,6 +190,7 @@ h2 {
 .nav-button:hover { background: var(--rose-dark); }
 
 .login-btn:focus-visible,
+.resend-confirmation-button:focus-visible,
 .nav-button:focus-visible,
 .footer-text a:focus-visible {
   outline: 3px solid var(--sage);
@@ -199,6 +200,23 @@ h2 {
 .footer-text { text-align: center; margin-top: 22px; font-size: 14px; color: var(--muted); }
 .footer-text a { color: var(--rose); font-weight: 700; text-decoration: none; }
 .footer-text a:hover { text-decoration: underline; }
+
+.resend-confirmation-button {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--rose-dark);
+  font: inherit;
+  font-size: .88rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.resend-confirmation-button:disabled { opacity: .65; cursor: wait; }
+.resend-confirmation-error { color: #ad3340; font-size: .9rem; }
+.resend-confirmation-message { color: #52775e; font-size: .9rem; }
 
 
 

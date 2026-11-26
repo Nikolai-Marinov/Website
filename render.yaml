@@ -21,6 +21,17 @@ services:
           name: babytracker-web
           type: web
           envVarKey: RENDER_EXTERNAL_URL
+      - key: PUBLIC_APP_URL
+        fromService:
+          name: babytracker-web
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM_ADDRESS
+        sync: false
+      - key: EMAIL_FROM_NAME
+        value: Детско здраве
       - key: CLOUDINARY_URL
         sync: false
       - key: ADMIN_EMAIL

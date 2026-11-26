@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WebApplication1.Data;
 using WebApplication1.Models;
+using WebApplication1.Services;
 
 namespace WebApplication1.Controllers;
 
@@ -14,13 +15,16 @@ public class ParentRegistrationController : ControllerBase
 {
     private readonly UserManager<IdentityUser> _userManager;
     private readonly ApplicationDbContext _context;
+    private readonly AccountEmailConfirmationService _emailConfirmation;
 
     public ParentRegistrationController(
         UserManager<IdentityUser> userManager,
-        ApplicationDbContext context)
+        ApplicationDbContext context,
+        AccountEmailConfirmationService emailConfirmation)
     {
         _userManager = userManager;
         _context = context;
+        _emailConfirmation = emailConfirmation;
     }
 
     [HttpPost("register-parent")]
@@ -39,10 +43,17 @@ public class ParentRegistrationController : ControllerBase
             });
         }
 
+        var email = request.Email.Trim();
+        if (!new System.ComponentModel.DataAnnotations.EmailAddressAttribute().IsValid(email))
+            return BadRequest(new { message = "Въведете валиден имейл адрес." });
+
+        if (!_emailConfirmation.IsConfigured)
+            return StatusCode(503, new { message = "Изпращането на имейли не е настроено. Профилът не беше създаден." });
+
         var user = new IdentityUser
         {
-            UserName = request.Email.Trim(),
-            Email = request.Email.Trim()
+            UserName = email,
+            Email = email
         };
 
         var result = await _userManager.CreateAsync(
@@ -81,9 +92,21 @@ public class ParentRegistrationController : ControllerBase
         });
         await _context.SaveChangesAsync();
 
+        try
+        {
+            await _emailConfirmation.SendConfirmationAsync(user, request.ParentName.Trim());
+        }
+        catch
+        {
+            return StatusCode(503, new
+            {
+                message = "Профилът е създаден, но имейлът не беше изпратен. Родителят може да поиска нов от екрана за вход."
+            });
+        }
+
         return Ok(new
         {
-            message = "Родителският профил е създаден успешно."
+            message = "Профилът е създаден. Изпратихме имейл с връзка за потвърждение."
         });
     }
 

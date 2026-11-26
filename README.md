@@ -83,7 +83,7 @@ If you already have the repository checked out, open a terminal in its root fold
 
 ### 2. Start the database and API
 
-Create a Cloudinary account and copy `.env.example` to `.env` in the repository root. In `.env`, set `CLOUDINARY_URL` using the value from Cloudinary's API Keys page. Keep the API secret private and do not put it in frontend environment variables. If it is not configured, file uploads return a clear service-unavailable response; existing local media remains readable.
+Copy `.env.example` to `.env` in the repository root. Set `CLOUDINARY_URL` from Cloudinary's API Keys page to enable uploads. Set `RESEND_API_KEY` and `EMAIL_FROM_ADDRESS` to enable email verification for accounts you create locally. Keep all API keys private and out of frontend variables. Without the email settings, account creation is disabled; without Cloudinary, uploads return a clear service-unavailable response while existing media remains readable.
 
 Make sure Docker Desktop is running, then run this from the repository root:
 
@@ -164,6 +164,10 @@ The repository includes `render.yaml` for a Render Blueprint deployment. It crea
 4. Apply the Blueprint and wait for both services to deploy. Use the `babytracker-web` URL to open the app. The API URL is for service communication and health checks.
 
 The hosted database is new and starts empty; it does not copy data from your local Docker database. Render's free API can sleep after inactivity and take about a minute to wake. Its free PostgreSQL database expires 30 days after creation, is not backed up, and can be deleted after an additional 14-day grace period. Do not store long-term or irreplaceable child health records there; upgrade the database and arrange backups before relying on it. Treat child health records and uploaded media as sensitive information, and share the public URL only with intended users.
+
+### Email confirmation
+
+New parent and medical-professional accounts require email confirmation before sign-in. The API sends verification messages through Resend's HTTPS API. Create a Resend API key and verify a sender domain, then set `RESEND_API_KEY` and `EMAIL_FROM_ADDRESS` on the `babytracker-api` service in Render; keep the API key secret. The Blueprint sets `PUBLIC_APP_URL` from the frontend service. If the Blueprint already exists, add the email variables manually and redeploy the API. Existing accounts are marked confirmed by the migration so current users are not locked out.
 
 ## Main API endpoints
 

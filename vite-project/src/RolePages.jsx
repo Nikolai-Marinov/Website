@@ -31,11 +31,11 @@ export function AdminDashboard({ token }) {
   const createProfessional = async event => {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
     try {
-      await apiRequest("/api/admin/healthcare-professionals", {
+      const created = await apiRequest("/api/admin/healthcare-professionals", {
         method: "POST", token, body: JSON.stringify({ email: email.trim(), password })
       });
       setEmail(""); setPassword("");
-      setMessage("Профилът на медицинското лице е създаден.");
+      setMessage(created.message || "Профилът е създаден. Изпратихме имейл с връзка за потвърждение.");
       try { await load(); } catch (refreshError) { setError(`Профилът е създаден, но списъците не се обновиха: ${refreshError.message}`); }
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }

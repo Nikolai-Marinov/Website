@@ -8,12 +8,14 @@ using WebApplication1.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDataProtection()
-    .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "data-protection-keys")));
+    .PersistKeysToDbContext<ApplicationDbContext>();
 
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddHttpClient(nameof(CloudinaryMediaStorage));
 builder.Services.AddScoped<CloudinaryMediaStorage>();
+builder.Services.AddHttpClient<IAppEmailSender, ResendEmailSender>();
+builder.Services.AddScoped<AccountEmailConfirmationService>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -43,7 +45,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services
     .AddIdentityApiEndpoints<IdentityUser>(options =>
     {
-        options.SignIn.RequireConfirmedEmail = false;
+        options.SignIn.RequireConfirmedEmail = true;
+        options.User.RequireUniqueEmail = true;
         options.Password.RequiredLength = 8;
     })
     .AddRoles<IdentityRole>()

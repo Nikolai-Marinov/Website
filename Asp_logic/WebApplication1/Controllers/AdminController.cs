@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Data;
+using WebApplication1.Services;
 
 namespace WebApplication1.Controllers;
 
@@ -11,7 +12,8 @@ namespace WebApplication1.Controllers;
 [Authorize(Roles = "Admin")]
 public class AdminController(
     UserManager<IdentityUser> userManager,
-    ApplicationDbContext db) : ControllerBase
+    ApplicationDbContext db,
+    AccountEmailConfirmationService emailConfirmation) : ControllerBase
 {
     private static readonly string[] AllowedRoles = ["Parent", "HealthcareProfessional", "Admin"];
 
@@ -54,10 +56,13 @@ public class AdminController(
         if (!new System.ComponentModel.DataAnnotations.EmailAddressAttribute().IsValid(email))
             return BadRequest(new { message = "Въведете валиден имейл адрес." });
 
+        if (!emailConfirmation.IsConfigured)
+            return StatusCode(503, new { message = "Изпращането на имейли не е настроено. Профилът не беше създаден." });
+
         if (await userManager.FindByEmailAsync(email) is not null)
             return BadRequest(new { message = "Вече има регистриран профил с този имейл адрес." });
 
-        var user = new IdentityUser { UserName = email, Email = email, EmailConfirmed = true };
+        var user = new IdentityUser { UserName = email, Email = email };
         var created = await userManager.CreateAsync(user, request.Password);
         if (!created.Succeeded) return BadRequest(new { errors = created.Errors.Select(TranslateIdentityError) });
 
@@ -68,7 +73,16 @@ public class AdminController(
             return StatusCode(500, new { message = "Ролята на медицинско лице не можа да бъде зададена." });
         }
 
-        return Ok(new { userId = user.Id, email = user.Email, role = "HealthcareProfessional" });
+        try
+        {
+            await emailConfirmation.SendConfirmationAsync(user);
+        }
+        catch
+        {
+            return StatusCode(503, new { message = "Профилът е създаден, но имейлът не беше изпратен. Изпратете потвърждение от екрана за вход." });
+        }
+
+        return Ok(new { userId = user.Id, email = user.Email, role = "HealthcareProfessional", message = "Профилът е създаден. Изпратихме имейл с връзка за потвърждение." });
     }
 
     private static string TranslateIdentityError(IdentityError error) => error.Code switch

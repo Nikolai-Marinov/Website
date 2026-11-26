@@ -48,6 +48,13 @@
     box-shadow: var(--theme-shadow)
 }
 
+.emailConfirmationPage { display: flex; flex-direction: column; justify-content: center; }
+.emailConfirmationCard { width: min(100%, 520px); text-align: center; }
+.emailConfirmationCard > svg { color: var(--theme-rose); margin-bottom: 12px; }
+.emailConfirmationCard h2 { margin-bottom: 8px; }
+.emailConfirmationCard p { color: var(--theme-muted); }
+.emailConfirmationCard form { margin-top: 20px; }
+
 .profileIdentity {
     display: flex;
     align-items: center;

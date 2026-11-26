@@ -1,11 +1,12 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Models;
 
 namespace WebApplication1.Data;
 
-public class ApplicationDbContext : IdentityDbContext<IdentityUser>
+public class ApplicationDbContext : IdentityDbContext<IdentityUser>, IDataProtectionKeyContext
 {
     public ApplicationDbContext(
         DbContextOptions<ApplicationDbContext> options)
@@ -41,6 +42,7 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>
     public DbSet<HealthcareAccessGrant> HealthcareAccessGrants => Set<HealthcareAccessGrant>();
     public DbSet<ParentProfile> ParentProfiles => Set<ParentProfile>();
     public DbSet<FoodDiaryRequest> FoodDiaryRequests => Set<FoodDiaryRequest>();
+    public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
