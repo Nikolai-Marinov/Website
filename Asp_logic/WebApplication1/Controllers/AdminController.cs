@@ -13,7 +13,8 @@ namespace WebApplication1.Controllers;
 public class AdminController(
     UserManager<IdentityUser> userManager,
     ApplicationDbContext db,
-    AccountEmailConfirmationService emailConfirmation) : ControllerBase
+    AccountEmailConfirmationService emailConfirmation,
+    ILogger<AdminController> logger) : ControllerBase
 {
     private static readonly string[] AllowedRoles = ["Parent", "HealthcareProfessional", "Admin"];
 
@@ -77,8 +78,9 @@ public class AdminController(
         {
             await emailConfirmation.SendConfirmationAsync(user);
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogError(ex, "Failed to send the medical account confirmation email.");
             return StatusCode(503, new { message = "Профилът е създаден, но имейлът не беше изпратен. Изпратете потвърждение от екрана за вход." });
         }
 

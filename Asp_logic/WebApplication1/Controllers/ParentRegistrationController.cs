@@ -16,15 +16,18 @@ public class ParentRegistrationController : ControllerBase
     private readonly UserManager<IdentityUser> _userManager;
     private readonly ApplicationDbContext _context;
     private readonly AccountEmailConfirmationService _emailConfirmation;
+    private readonly ILogger<ParentRegistrationController> _logger;
 
     public ParentRegistrationController(
         UserManager<IdentityUser> userManager,
         ApplicationDbContext context,
-        AccountEmailConfirmationService emailConfirmation)
+        AccountEmailConfirmationService emailConfirmation,
+        ILogger<ParentRegistrationController> logger)
     {
         _userManager = userManager;
         _context = context;
         _emailConfirmation = emailConfirmation;
+        _logger = logger;
     }
 
     [HttpPost("register-parent")]
@@ -96,8 +99,9 @@ public class ParentRegistrationController : ControllerBase
         {
             await _emailConfirmation.SendConfirmationAsync(user, request.ParentName.Trim());
         }
-        catch
+        catch (Exception ex)
         {
+            _logger.LogError(ex, "Failed to send the parent account confirmation email.");
             return StatusCode(503, new
             {
                 message = "Профилът е създаден, но имейлът не беше изпратен. Родителят може да поиска нов от екрана за вход."

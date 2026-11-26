@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Net.Http.Json;
+using System.Net;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 
@@ -36,10 +37,24 @@ public sealed class AppsScriptEmailSender(HttpClient httpClient, IConfiguration 
             htmlBody,
             senderName = _fromName
         });
+        var responseBody = await response.Content.ReadAsStringAsync();
         if (!response.IsSuccessStatusCode)
-            throw new InvalidOperationException("Google Apps Script не прие имейла за потвърждение.");
+        {
+            var safeBody = responseBody.Length > 300 ? responseBody[..300] : responseBody;
+            throw new HttpRequestException(
+                $"Google Apps Script returned HTTP {(int)response.StatusCode} ({response.StatusCode}): {WebUtility.HtmlDecode(safeBody)}");
+        }
 
-        var result = await response.Content.ReadFromJsonAsync<AppsScriptEmailResult>();
+        AppsScriptEmailResult? result;
+        try
+        {
+            result = System.Text.Json.JsonSerializer.Deserialize<AppsScriptEmailResult>(responseBody,
+                new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        }
+        catch (System.Text.Json.JsonException ex)
+        {
+            throw new InvalidOperationException("Google Apps Script response was not JSON. Confirm the deployed /exec URL and anonymous access setting.", ex);
+        }
         if (result?.Ok != true)
             throw new InvalidOperationException("Google Apps Script не успя да изпрати имейла за потвърждение.");
     }

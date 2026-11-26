@@ -18,15 +18,18 @@ public class AccountController : ControllerBase
     private readonly UserManager<IdentityUser> _userManager;
     private readonly ApplicationDbContext _db;
     private readonly AccountEmailConfirmationService _emailConfirmation;
+    private readonly ILogger<AccountController> _logger;
 
     public AccountController(
         UserManager<IdentityUser> userManager,
         ApplicationDbContext db,
-        AccountEmailConfirmationService emailConfirmation)
+        AccountEmailConfirmationService emailConfirmation,
+        ILogger<AccountController> logger)
     {
         _userManager = userManager;
         _db = db;
         _emailConfirmation = emailConfirmation;
+        _logger = logger;
     }
 
     [AllowAnonymous]
@@ -80,8 +83,9 @@ public class AccountController : ControllerBase
                 .FirstOrDefaultAsync();
             await _emailConfirmation.SendConfirmationAsync(user, displayName);
         }
-        catch
+        catch (Exception ex)
         {
+            _logger.LogError(ex, "Failed to resend an account confirmation email.");
             return StatusCode(503, new { message = "Имейлът не можа да бъде изпратен. Опитайте отново по-късно." });
         }
 
