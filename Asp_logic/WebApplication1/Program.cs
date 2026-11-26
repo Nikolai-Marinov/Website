@@ -14,7 +14,7 @@ builder.Services.AddDataProtection()
 builder.Services.AddControllers();
 builder.Services.AddHttpClient(nameof(CloudinaryMediaStorage));
 builder.Services.AddScoped<CloudinaryMediaStorage>();
-builder.Services.AddHttpClient<IAppEmailSender, ResendEmailSender>();
+builder.Services.AddHttpClient<IAppEmailSender, GmailApiEmailSender>();
 builder.Services.AddScoped<AccountEmailConfirmationService>();
 
 builder.Services.AddEndpointsApiExplorer();
