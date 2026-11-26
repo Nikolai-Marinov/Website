@@ -93,4 +93,26 @@ public sealed class AccountEmailConfirmationService(
         var text = $"Здравейте{(string.IsNullOrWhiteSpace(displayName) ? "" : $" {displayName.Trim()}")},\n\nЗа да активирате профила си в „Детско здраве“, отворете този адрес:\n{link}\n\nАко не сте очаквали това съобщение, можете да го игнорирате.";
         await emailSender.SendAsync(user.Email, subject, html, text);
     }
+
+    public async Task SendPasswordSetupAsync(IdentityUser user)
+    {
+        if (string.IsNullOrWhiteSpace(user.Email))
+            throw new InvalidOperationException("Профилът няма имейл адрес.");
+
+        var identityToken = await userManager.GeneratePasswordResetTokenAsync(user);
+        var code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(identityToken));
+        var link = QueryHelpers.AddQueryString(_publicAppUrl, new Dictionary<string, string?>
+        {
+            ["passwordSetup"] = "1",
+            ["userId"] = user.Id,
+            ["code"] = code
+        });
+
+        var safeEmail = HtmlEncoder.Default.Encode(user.Email);
+        var safeLink = HtmlEncoder.Default.Encode(link);
+        var subject = "Данни за вход — Детско здраве";
+        var html = $"<p>Имейлът ви е потвърден успешно.</p><p>Имейл за вход: <strong>{safeEmail}</strong></p><p>Изберете парола чрез бутона по-долу. Не изпращаме пароли по имейл.</p><p><a href=\"{safeLink}\" style=\"display:inline-block;padding:12px 20px;background:#a2525f;color:#fff;text-decoration:none;border-radius:8px\">Задайте парола</a></p>";
+        var text = $"Имейлът ви е потвърден успешно.\nИмейл за вход: {user.Email}\n\nЗадайте или сменете паролата си от тази защитена връзка:\n{link}\n\nНе изпращаме пароли по имейл.";
+        await emailSender.SendAsync(user.Email, subject, html, text);
+    }
 }

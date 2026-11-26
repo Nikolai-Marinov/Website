@@ -41,7 +41,12 @@ public class AccountController : ControllerBase
 
         var user = await _userManager.FindByIdAsync(request.UserId);
         if (user is null) return BadRequest(new { message = "Връзката е невалидна или е изтекла." });
-        if (user.EmailConfirmed) return Ok(new { message = "Имейл адресът вече е потвърден." });
+        if (user.EmailConfirmed)
+        {
+            try { await _emailConfirmation.SendPasswordSetupAsync(user); }
+            catch (Exception ex) { _logger.LogError(ex, "Email is already confirmed but password setup email could not be sent."); }
+            return Ok(new { message = "Имейл адресът вече е потвърден. Изпратихме данните за вход и връзка за задаване на парола." });
+        }
 
         string token;
         try
@@ -57,7 +62,46 @@ public class AccountController : ControllerBase
         if (!result.Succeeded)
             return BadRequest(new { message = "Връзката е невалидна или е изтекла. Изпратете нов имейл за потвърждение." });
 
-        return Ok(new { message = "Имейл адресът е потвърден. Вече можете да влезете в профила си." });
+        try
+        {
+            await _emailConfirmation.SendPasswordSetupAsync(user);
+            return Ok(new { message = "Имейлът е потвърден. Изпратихме ви адреса за вход и защитена връзка за задаване на парола." });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Email was confirmed but password setup email could not be sent.");
+            return Ok(new { message = "Имейлът е потвърден. Влезте с паролата, зададена при регистрацията, или поискайте ново писмо от екрана за вход." });
+        }
+    }
+
+    [AllowAnonymous]
+    [HttpPost("set-password")]
+    public async Task<IActionResult> SetPassword([FromBody] SetPasswordRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.UserId) || string.IsNullOrWhiteSpace(request.Code) || string.IsNullOrWhiteSpace(request.Password))
+            return BadRequest(new { message = "Попълнете новата парола и отворете връзката от имейла." });
+
+        var user = await _userManager.FindByIdAsync(request.UserId);
+        if (user is null || !user.EmailConfirmed)
+            return BadRequest(new { message = "Връзката е невалидна или е изтекла." });
+
+        string token;
+        try { token = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(request.Code)); }
+        catch (FormatException) { return BadRequest(new { message = "Връзката е невалидна или е изтекла." }); }
+
+        var result = await _userManager.ResetPasswordAsync(user, token, request.Password);
+        if (!result.Succeeded)
+            return BadRequest(new { message = string.Join(" ", result.Errors.Select(error => error.Code switch
+            {
+                "PasswordTooShort" => "Паролата трябва да е поне 8 символа.",
+                "PasswordRequiresUpper" => "Добавете главна буква.",
+                "PasswordRequiresLower" => "Добавете малка буква.",
+                "PasswordRequiresDigit" => "Добавете цифра.",
+                "PasswordRequiresNonAlphanumeric" => "Добавете специален знак.",
+                _ => "Паролата не отговаря на изискванията."
+            })) });
+
+        return Ok(new { message = "Паролата е зададена. Вече можете да влезете с имейла си." });
     }
 
     [AllowAnonymous]
@@ -129,3 +173,4 @@ public class AccountController : ControllerBase
 public class UpdateParentProfileRequest { public string? DisplayName { get; set; } }
 public class ConfirmEmailRequest { public string? UserId { get; set; } public string? Code { get; set; } }
 public class ResendConfirmationRequest { public string? Email { get; set; } }
+public class SetPasswordRequest { public string? UserId { get; set; } public string? Code { get; set; } public string? Password { get; set; } }

@@ -16,12 +16,15 @@ import FoodDiaryPage from "./FoodDiaryPage.jsx";
 import AppNavigation from "./AppNavigation.jsx";
 import { ProfilePage, SettingsPage, AboutPage } from "./AccountPages.jsx";
 import EmailConfirmationPage from "./EmailConfirmationPage.jsx";
+import PasswordSetupPage from "./PasswordSetupPage.jsx";
 import { AdminDashboard, MedicalDashboard, MedicalAccessPage, ParentNotificationsPage } from "./RolePages.jsx";
 import { apiRequest } from "./api.js";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(
-    new URLSearchParams(window.location.search).get("emailConfirmation") === "1"
+    new URLSearchParams(window.location.search).get("passwordSetup") === "1"
+      ? "passwordSetup"
+      : new URLSearchParams(window.location.search).get("emailConfirmation") === "1"
       ? "emailConfirmation"
       : window.location.pathname === "/report-view"
       ? "reportView"
@@ -114,6 +117,10 @@ export default function App() {
 
       {currentPage === "emailConfirmation" && (
         <EmailConfirmationPage onDone={() => setCurrentPage("login")} />
+      )}
+
+      {currentPage === "passwordSetup" && (
+        <PasswordSetupPage onDone={() => setCurrentPage("login")} />
       )}
     
       {currentPage === "login" && (
