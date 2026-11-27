@@ -31,10 +31,10 @@ export default function PasswordSetupPage({ onDone }) {
 
   return <main className="accountPage emailConfirmationPage">
     <div className="accountHeading"><span className="accountEyebrow">ДЕТСКО ЗДРАВЕ</span><h1>Задаване на парола</h1><p>Изберете парола за вход в профила си.</p></div>
-    <section className="accountCard emailConfirmationCard">
+    <section className="accountCard emailConfirmationCard passwordSetupCard">
       {message ? <><CheckCircle2 size={42} aria-hidden="true"/><h2>Паролата е зададена</h2><p>{message}</p><button className="accountAction" type="button" onClick={onDone}>Към вход</button></> : <>
         <KeyRound size={42} aria-hidden="true"/><h2>Създайте нова парола</h2>
-        {!link.userId || !link.code ? <p className="accountError" role="alert">Връзката е невалидна или непълна. Поискайте нов имейл за потвърждение.</p> : <form onSubmit={submit}>
+        {!link.userId || !link.code ? <p className="accountError" role="alert">Връзката е невалидна или непълна. Поискайте нов имейл за потвърждение.</p> : <form className="passwordSetupForm" onSubmit={submit}>
           <label>Нова парола<input type="password" autoComplete="new-password" minLength="8" value={password} onChange={e => setPassword(e.target.value)} required /></label>
           <label>Повторете паролата<input type="password" autoComplete="new-password" minLength="8" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required /></label>
           <small>Поне 8 символа, с главна и малка буква, цифра и специален знак.</small>
