@@ -1,16 +1,22 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Data;
 using WebApplication1.Models;
+using WebApplication1.Services;
 
 namespace WebApplication1.Controllers;
 
 [ApiController]
 [Route("api/medical-portal")]
 [Authorize(Roles = "HealthcareProfessional")]
-public class MedicalPortalController(ApplicationDbContext db) : ControllerBase
+public class MedicalPortalController(
+    ApplicationDbContext db,
+    UserManager<IdentityUser> userManager,
+    AccountEmailConfirmationService emailConfirmation,
+    ILogger<MedicalPortalController> logger) : ControllerBase
 {
     [HttpGet("parents")]
     public async Task<IActionResult> Parents()
@@ -27,14 +33,14 @@ public class MedicalPortalController(ApplicationDbContext db) : ControllerBase
                              join profile in db.ParentProfiles.AsNoTracking() on user.Id equals profile.UserId into profiles
                              from profile in profiles.DefaultIfEmpty()
                              orderby profile != null ? profile.DisplayName : user.Email
-                             select new { parentId = user.Id, parentName = profile == null ? user.Email : profile.DisplayName, email = user.Email })
+                             select new { parentId = user.Id, parentName = profile == null ? user.Email : profile.DisplayName, email = user.Email, emailConfirmed = user.EmailConfirmed })
             .ToListAsync();
 
         var result = new List<object>();
         foreach (var parent in parents)
         {
             var count = await db.Babies.CountAsync(baby => baby.ParentId == parent.parentId);
-            result.Add(new { parent.parentId, parent.parentName, parent.email, childrenCount = count });
+            result.Add(new { parent.parentId, parent.parentName, parent.email, parent.emailConfirmed, childrenCount = count });
         }
         return Ok(result);
     }
@@ -51,6 +57,29 @@ public class MedicalPortalController(ApplicationDbContext db) : ControllerBase
             .Select(baby => new { baby.BabyId, baby.Name, baby.BirthDate, baby.Gender })
             .ToListAsync();
         return Ok(children);
+    }
+
+    [HttpPost("parents/{parentId}/password-reset")]
+    public async Task<IActionResult> SendParentPasswordReset(string parentId)
+    {
+        var professionalId = CurrentUserId();
+        if (professionalId is null || !await HasParentAccess(parentId, professionalId)) return NotFound();
+
+        var parent = await userManager.FindByIdAsync(parentId);
+        if (parent is null || !await userManager.IsInRoleAsync(parent, "Parent")) return NotFound();
+        if (!parent.EmailConfirmed) return BadRequest(new { message = "Родителят трябва първо да потвърди имейла си." });
+        if (!emailConfirmation.IsConfigured) return StatusCode(503, new { message = "Изпращането на имейли не е настроено." });
+
+        try
+        {
+            await emailConfirmation.SendPasswordSetupAsync(parent);
+            return Ok(new { message = "Изпратихме на родителя защитена връзка за смяна на паролата." });
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Failed to send a parent password reset link from medical portal.");
+            return StatusCode(503, new { message = "Имейлът за смяна на паролата не можа да бъде изпратен." });
+        }
     }
 
     [HttpGet("children/{babyId:int}")]

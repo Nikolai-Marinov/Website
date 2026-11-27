@@ -43,7 +43,7 @@ public class AdminController(
         var displayNames = await db.ParentProfiles.AsNoTracking().ToDictionaryAsync(profile => profile.UserId, profile => profile.DisplayName);
         var result = new List<object>();
         foreach (var user in users)
-            result.Add(new { userId = user.Id, email = user.Email, displayName = displayNames.GetValueOrDefault(user.Id), roles = await userManager.GetRolesAsync(user) });
+            result.Add(new { userId = user.Id, email = user.Email, emailConfirmed = user.EmailConfirmed, displayName = displayNames.GetValueOrDefault(user.Id), roles = await userManager.GetRolesAsync(user) });
         return Ok(result);
     }
 
@@ -85,6 +85,26 @@ public class AdminController(
         }
 
         return Ok(new { userId = user.Id, email = user.Email, role = "HealthcareProfessional", message = "Профилът е създаден. Изпратихме имейл с връзка за потвърждение." });
+    }
+
+    [HttpPost("parents/{parentId}/password-reset")]
+    public async Task<IActionResult> SendParentPasswordReset(string parentId)
+    {
+        var parent = await userManager.FindByIdAsync(parentId);
+        if (parent is null || !await userManager.IsInRoleAsync(parent, "Parent")) return NotFound();
+        if (!parent.EmailConfirmed) return BadRequest(new { message = "Родителят трябва първо да потвърди имейла си." });
+        if (!emailConfirmation.IsConfigured) return StatusCode(503, new { message = "Изпращането на имейли не е настроено." });
+
+        try
+        {
+            await emailConfirmation.SendPasswordSetupAsync(parent);
+            return Ok(new { message = "Изпратихме на родителя защитена връзка за смяна на паролата." });
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Failed to send a parent password reset link from admin panel.");
+            return StatusCode(503, new { message = "Имейлът за смяна на паролата не можа да бъде изпратен." });
+        }
     }
 
     private static string TranslateIdentityError(IdentityError error) => error.Code switch

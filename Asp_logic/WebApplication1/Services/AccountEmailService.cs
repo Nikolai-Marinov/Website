@@ -110,9 +110,9 @@ public sealed class AccountEmailConfirmationService(
 
         var safeEmail = HtmlEncoder.Default.Encode(user.Email);
         var safeLink = HtmlEncoder.Default.Encode(link);
-        var subject = "Данни за вход — Детско здраве";
-        var html = $"<p>Имейлът ви е потвърден успешно.</p><p>Имейл за вход: <strong>{safeEmail}</strong></p><p>Изберете парола чрез бутона по-долу. Не изпращаме пароли по имейл.</p><p><a href=\"{safeLink}\" style=\"display:inline-block;padding:12px 20px;background:#a2525f;color:#fff;text-decoration:none;border-radius:8px\">Задайте парола</a></p>";
-        var text = $"Имейлът ви е потвърден успешно.\nИмейл за вход: {user.Email}\n\nЗадайте или сменете паролата си от тази защитена връзка:\n{link}\n\nНе изпращаме пароли по имейл.";
+        var subject = "Връзка за смяна на парола — Детско здраве";
+        var html = $"<p>Получена е заявка за смяна на паролата за профила ви в „Детско здраве“.</p><p>Имейл за вход: <strong>{safeEmail}</strong></p><p>Изберете нова парола чрез защитената връзка. Никой от екипа няма достъп до текущата ви парола.</p><p><a href=\"{safeLink}\" style=\"display:inline-block;padding:12px 20px;background:#a2525f;color:#fff;text-decoration:none;border-radius:8px\">Задайте нова парола</a></p><p>Ако не сте очаквали това писмо, можете да го игнорирате.</p>";
+        var text = $"Получена е заявка за смяна на паролата за профила ви в „Детско здраве“.\nИмейл за вход: {user.Email}\n\nЗадайте нова парола от тази защитена връзка:\n{link}\n\nАко не сте очаквали това писмо, можете да го игнорирате.";
         await emailSender.SendAsync(user.Email, subject, html, text);
     }
 }
