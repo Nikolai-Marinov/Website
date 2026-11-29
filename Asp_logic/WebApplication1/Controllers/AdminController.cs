@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Data;
+using WebApplication1.Models;
 using WebApplication1.Services;
 
 namespace WebApplication1.Controllers;
@@ -156,6 +157,42 @@ public class AdminController(
             })
             .ToListAsync();
         return Ok(children);
+    }
+
+    [HttpGet("healthcare-access")]
+    public async Task<IActionResult> HealthcareAccess()
+    {
+        var grants = await db.HealthcareAccessGrants.AsNoTracking()
+            .Include(grant => grant.Parent)
+            .Include(grant => grant.HealthcareProfessional)
+            .OrderBy(grant => grant.Parent!.Email)
+            .Select(grant => new
+            {
+                grant.GrantId,
+                parentId = grant.ParentId,
+                parentEmail = grant.Parent!.Email,
+                parentName = db.ParentProfiles
+                    .Where(profile => profile.UserId == grant.ParentId)
+                    .Select(profile => profile.DisplayName)
+                    .FirstOrDefault() ?? grant.Parent.Email,
+                healthcareProfessionalEmail = grant.HealthcareProfessional!.Email,
+                grant.GrantedAt
+            })
+            .ToListAsync();
+
+        return Ok(grants);
+    }
+
+    [HttpDelete("healthcare-access/{grantId:int}")]
+    public async Task<IActionResult> RevokeHealthcareAccess(int grantId)
+    {
+        var grant = await db.HealthcareAccessGrants
+            .FirstOrDefaultAsync(item => item.GrantId == grantId);
+        if (grant is null) return NotFound();
+
+        db.HealthcareAccessGrants.Remove(grant);
+        await db.SaveChangesAsync();
+        return NoContent();
     }
 }
 

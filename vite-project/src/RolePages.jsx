@@ -11,6 +11,7 @@ export function AdminDashboard({ token }) {
   const [overview, setOverview] = useState(null);
   const [users, setUsers] = useState([]);
   const [patients, setPatients] = useState([]);
+  const [sharedAccess, setSharedAccess] = useState([]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -19,12 +20,13 @@ export function AdminDashboard({ token }) {
   const [resettingParentId, setResettingParentId] = useState("");
 
   const load = async () => {
-    const [stats, accountList, childList] = await Promise.all([
+    const [stats, accountList, childList, accessList] = await Promise.all([
       apiRequest("/api/admin/overview", { token }),
       apiRequest("/api/admin/users", { token }),
-      apiRequest("/api/admin/patients", { token })
+      apiRequest("/api/admin/patients", { token }),
+      apiRequest("/api/admin/healthcare-access", { token })
     ]);
-    setOverview(stats); setUsers(accountList); setPatients(childList);
+    setOverview(stats); setUsers(accountList); setPatients(childList); setSharedAccess(accessList);
   };
 
   useEffect(() => { load().catch(err => setError(err.message)); }, [token]);
@@ -62,6 +64,16 @@ export function AdminDashboard({ token }) {
     finally { setResettingParentId(""); }
   };
 
+  const revokeSharedAccess = async grant => {
+    if (!window.confirm(`Да отнема ли достъпа на ${grant.healthcareProfessionalEmail} до данните на ${grant.parentName}?`)) return;
+    setError(""); setMessage("");
+    try {
+      await apiRequest(`/api/admin/healthcare-access/${grant.grantId}`, { method: "DELETE", token });
+      setMessage("Споделеният достъп е отнет. Родителският профил остава активен.");
+      await load();
+    } catch (err) { setError(err.message); }
+  };
+
   return <main className="rolePage">
     <header className="rolePageHeader"><span className="roleEyebrow">АДМИНИСТРИРАНЕ</span><h1>Административен панел</h1><p>Управление на потребителите, ролите и регистрираните деца.</p></header>
     {error && <p className="roleError" role="alert">{error}</p>}{message && <p className="roleSuccess">{message}</p>}
@@ -79,6 +91,7 @@ export function AdminDashboard({ token }) {
       <section className="roleCard roleRoleInfo"><div className="roleCardHeading"><ShieldCheck size={20}/><h2>Роли в системата</h2></div><ul><li><strong>Администратор</strong><span>Управление на профили, роли и всички записи.</span></li><li><strong>Медицинско лице</strong><span>Преглед на информацията, споделена от родител.</span></li><li><strong>Родител</strong><span>Управление на децата и техните записи.</span></li></ul></section>
     </div>
     <section className="roleCard roleWide"><div className="roleCardHeading"><Users size={20}/><h2>Потребители и роли</h2></div><div className="roleTableWrap"><table className="roleTable"><thead><tr><th>Име</th><th>Имейл</th><th>Текуща роля</th><th>Промяна на роля</th><th>Смяна на парола</th></tr></thead><tbody>{users.map(user => <tr key={user.userId}><td>{user.displayName || "—"}</td><td>{user.email}</td><td>{user.roles.map(role => roleNames[role] || role).join(", ")}</td><td><select value={user.roles.includes("Admin") ? "Admin" : user.roles[0] || "Parent"} onChange={e => updateRole(user.userId, e.target.value)} aria-label={`Роля за ${user.email}`}><option value="Parent">Родител</option><option value="HealthcareProfessional">Медицинско лице</option><option value="Admin">Администратор</option></select></td><td>{user.roles.includes("Parent") && <><button type="button" className="rolePrimary" disabled={Boolean(resettingParentId) || !user.emailConfirmed} onClick={() => sendParentPasswordReset(user)}>{resettingParentId === user.userId ? "Изпращане…" : "Изпрати връзка"}</button>{!user.emailConfirmed && <small className="roleMuted">Непотвърден имейл</small>}</>}</td></tr>)}</tbody></table></div></section>
+    <section className="roleCard roleWide"><div className="roleCardHeading"><ShieldCheck size={20}/><h2>Споделен достъп до данни</h2></div><p className="roleMuted">Тук са само активните връзки между родителски и медицински профили. Отнемането на достъп не изтрива родителския профил.</p>{sharedAccess.length === 0 ? <p className="roleMuted">В момента няма споделен достъп.</p> : <div className="roleTableWrap"><table className="roleTable"><thead><tr><th>Родител</th><th>Медицинско лице</th><th>Предоставен на</th><th>Действие</th></tr></thead><tbody>{sharedAccess.map(grant => <tr key={grant.grantId}><td><strong>{grant.parentName}</strong><br/><small>{grant.parentEmail}</small></td><td>{grant.healthcareProfessionalEmail}</td><td>{new Date(grant.grantedAt).toLocaleString("bg-BG")}</td><td><button type="button" className="roleDanger" onClick={() => revokeSharedAccess(grant)}>Отнеми достъпа</button></td></tr>)}</tbody></table></div>}</section>
     <section className="roleCard roleWide"><div className="roleCardHeading"><Baby size={20}/><h2>Деца в системата</h2></div><div className="roleTableWrap"><table className="roleTable"><thead><tr><th>Дете</th><th>Родено на</th><th>Родител</th></tr></thead><tbody>{patients.map(child => <tr key={child.babyId}><td>{child.name}</td><td>{child.birthDate}</td><td><strong>{child.parentName}</strong><br/><small>{child.parentEmail}</small></td></tr>)}</tbody></table></div></section>
   </main>;
 }
@@ -184,10 +197,16 @@ export function MedicalDashboard({ token, onPrescribeTreatment }) {
     return () => { active = false; Object.values(urls).forEach(URL.revokeObjectURL); };
   }, [patient, token]);
 
-  const goBack = () => {
+  const goBack = async () => {
     setError(""); setSuccess("");
     if (selectedChild) { setSelectedChild(null); setPatient(null); }
-    else if (selectedParent) { setSelectedParent(null); setChildren([]); }
+    else if (selectedParent) {
+      setSelectedParent(null); setChildren([]);
+      setLoading(true);
+      try { setParents(await apiRequest("/api/medical-portal/parents", { token })); }
+      catch (err) { setError(err.message); }
+      finally { setLoading(false); }
+    }
   };
   const jumpToSection = id => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
