@@ -115,10 +115,14 @@ export function MedicalDashboard({ token, onPrescribeTreatment }) {
   const [passwordResetBusy, setPasswordResetBusy] = useState(false);
   useEffect(() => {
     let active = true;
-    apiRequest("/api/medical-portal/parents", { token }).then(data => { if (active) setParents(data); })
+    const refresh = () => apiRequest("/api/medical-portal/parents", { token })
+      .then(data => { if (active) { setParents(data); setError(""); } })
       .catch(err => { if (active) setError(err.message); })
       .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
+    refresh();
+    const timer = window.setInterval(refresh, 15000);
+    window.addEventListener("focus", refresh);
+    return () => { active = false; window.clearInterval(timer); window.removeEventListener("focus", refresh); };
   }, [token]);
 
   const chooseParent = async parent => {
