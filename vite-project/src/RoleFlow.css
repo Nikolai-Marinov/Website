@@ -120,6 +120,11 @@
     color: var(--theme-muted)
 }
 
+.parentRequestCard.isUnread {
+    border-color: var(--theme-sage);
+    box-shadow: 0 10px 32px rgba(78, 112, 87, .12)
+}
+
 @media(max-width:700px) {
     .roleRequestForm {
         grid-template-columns: 1fr

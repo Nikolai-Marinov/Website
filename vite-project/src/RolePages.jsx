@@ -83,7 +83,7 @@ export function AdminDashboard({ token }) {
   </main>;
 }
 
-export function MedicalDashboard({ token }) {
+export function MedicalDashboard({ token, onPrescribeTreatment }) {
   const [parents, setParents] = useState([]);
   const [children, setChildren] = useState([]);
   const [selectedParent, setSelectedParent] = useState(null);
@@ -198,6 +198,7 @@ export function MedicalDashboard({ token }) {
     {!loading && selectedParent && !selectedChild && <section className="roleCard"><button type="button" className="roleBackLink" onClick={goBack}>← Към родителите</button><div className="roleCardHeading"><Baby size={20}/><h2>2. Деца на {selectedParent.parentName}</h2></div><p className="roleMuted">Имейл за вход: {selectedParent.email}</p><button type="button" className="rolePrimary" disabled={passwordResetBusy || !selectedParent.emailConfirmed} onClick={sendParentPasswordReset}>{passwordResetBusy ? "Изпращане…" : "Изпрати връзка за смяна на паролата"}</button>{!selectedParent.emailConfirmed && <small className="roleMuted">Родителят трябва първо да потвърди имейла си.</small>}{children.length === 0 ? <p className="roleMuted">В този профил няма добавени деца.</p> : <div className="roleSelectGrid">{children.map(child => <button className="roleSelectCard" type="button" key={child.babyId} onClick={() => chooseChild(child)}><strong>{child.name}</strong><small>Роден/а на {child.birthDate}</small></button>)}</div>}</section>}
     {!loading && patient && selectedChild && <>
       <button type="button" className="roleBackLink" onClick={goBack}>← Към децата на {selectedParent?.parentName}</button>
+      <section className="roleCard medicalAnchor"><div className="roleCardHeading"><ClipboardList size={20}/><h2>Назначаване на лечение</h2></div><p className="roleMuted">Изберете лечение и попълнете указанията. След запазване родителят ще получи известие в сайта.</p><button type="button" className="rolePrimary" onClick={() => onPrescribeTreatment?.(selectedChild)}>Добави препоръка за лечение</button></section>
       <nav className="medicalSectionNav" aria-label="Навигация в данните на детето"><span>Към раздел:</span><button type="button" onClick={() => jumpToSection("medical-symptoms")}>Симптоми</button><button type="button" onClick={() => jumpToSection("medical-treatments")}>Лечения</button><button type="button" onClick={() => jumpToSection("medical-food-diary")}>Хранителен дневник</button><button type="button" onClick={() => jumpToSection("medical-diary-request")}>Поискай дневник</button></nav>
       <article className="roleCard medicalPatient"><header><div><span className="roleEyebrow">3. ДАННИ ЗА ДЕТЕТО</span><h2>{patient.name}</h2></div><div className="patientMeta"><span>Родител: <strong>{patient.parentName}</strong></span><span>Родено: {patient.birthDate}</span></div></header>
         <section id="medical-symptoms" className="medicalReport medicalAnchor"><div className="roleCardHeading"><Activity size={19}/><h3>История на отчетите за симптоми</h3></div>{patient.symptomVersions.length === 0 ? <p className="roleMuted">Няма запазени отчети за симптоми.</p> : patient.symptomVersions.map(version => <article className="medicalHistoryVersion" key={version.versionId}><header><strong>{version.reportDate} · версия {version.versionNumber}</strong><small>Запазен на {new Date(version.savedAt).toLocaleString("bg-BG")}</small></header>{version.symptoms.map((symptom, index) => <div className="medicalSymptom" key={`${symptom.symptomTypeId}-${index}`}><h4>{symptom.symptomName}</h4>{symptom.description && <p>{symptom.description}</p>}{symptom.answers.length > 0 && <dl>{symptom.answers.map(answer => <div key={answer.questionId}><dt>{answer.questionText}</dt><dd>{answer.answerValue}</dd></div>)}</dl>}{symptom.files.length > 0 && <div className="medicalFiles">{symptom.files.map(file => <a key={file.fileId} href={symptomHistoryMedia[file.fileId] || "#"} target="_blank" rel="noreferrer" onClick={event => { if (!symptomHistoryMedia[file.fileId]) event.preventDefault(); }} title={file.fileName}>{file.contentType?.startsWith("video/") ? <video src={symptomHistoryMedia[file.fileId]} controls /> : <img src={symptomHistoryMedia[file.fileId]} alt={file.fileName} />}</a>)}</div>}</div>)}</article>)}</section>
@@ -222,15 +223,31 @@ export function MedicalAccessPage({ token }) {
   </main>;
 }
 
-export function ParentNotificationsPage({ token, onOpenDiary }) {
+export function ParentNotificationsPage({ token, onOpenDiary, onOpenTreatment }) {
   const [requests, setRequests] = useState([]);
+  const [treatmentNotifications, setTreatmentNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const load = async () => setRequests(await apiRequest("/api/parent/food-diary-requests", { token }));
+  const load = async () => {
+    const [diaryRequests, medicalNotes] = await Promise.all([
+      apiRequest("/api/parent/food-diary-requests", { token }),
+      apiRequest("/api/parent/notifications", { token })
+    ]);
+    setRequests(diaryRequests);
+    setTreatmentNotifications(medicalNotes);
+  };
   useEffect(() => { let active = true; load().catch(err => { if (active) setError(err.message); }).finally(() => { if (active) setLoading(false); }); return () => { active = false; }; }, [token]);
-  return <main className="rolePage"><header className="rolePageHeader"><span className="roleEyebrow">ИЗВЕСТИЯ</span><h1>Заявки за хранителен дневник</h1><p>Медицинските лица, с които сте споделили достъп, могат да поискат дневник за конкретен ден.</p></header>
+  const openTreatment = async notification => {
+    setError("");
+    try {
+      await apiRequest(`/api/parent/notifications/${notification.notificationId}/read`, { method: "POST", token });
+      await onOpenTreatment?.(notification);
+    } catch (err) { setError(err.message); }
+  };
+  return <main className="rolePage"><header className="rolePageHeader"><span className="roleEyebrow">ИЗВЕСТИЯ</span><h1>Известия</h1><p>Тук ще виждате заявките за хранителен дневник и препоръките за лечение от медицинските лица, с които сте споделили достъп.</p></header>
     {error && <p className="roleError" role="alert">{error}</p>}{loading && <section className="roleCard">Зареждане на известията…</section>}
-    {!loading && requests.length === 0 && <section className="roleEmpty"><ShieldCheck size={28}/><h2>Няма заявки</h2><p>Когато медицинско лице поиска хранителен дневник, заявката ще се появи тук и в навигацията.</p></section>}
-    {requests.map(request => <article className="roleCard parentRequestCard" key={request.requestId}><div className="parentRequestHeader"><div><span className="roleEyebrow">{request.status === "Completed" ? "ИЗПЪЛНЕНО" : "ИЗИСКВА СЕ ДНЕВНИК"}</span><h2>{request.childName} · {request.requestedDate}</h2></div><span className={`requestStatus ${request.status === "Completed" ? "isComplete" : ""}`}>{request.status === "Completed" ? "Попълнен" : "Чака попълване"}</span></div><p>Поискано от медицинско лице: <strong>{request.healthcareProfessional}</strong></p>{request.message && <p className="requestMessage">„{request.message}“</p>}{request.status !== "Completed" && <button className="rolePrimary" type="button" onClick={() => onOpenDiary(request)}>Отвори дневника за {request.requestedDate}</button>}{request.status === "Completed" && request.completedAt && <small>Отбелязано като попълнено: {new Date(request.completedAt).toLocaleString("bg-BG")}</small>}</article>)}
+    {!loading && requests.length === 0 && treatmentNotifications.length === 0 && <section className="roleEmpty"><ShieldCheck size={28}/><h2>Няма известия</h2><p>Заявките за дневник и препоръките от медицинско лице ще се появят тук.</p></section>}
+    {treatmentNotifications.map(notification => <article className={`roleCard parentRequestCard ${notification.readAt ? "" : "isUnread"}`} key={`treatment-${notification.notificationId}`}><div className="parentRequestHeader"><div><span className="roleEyebrow">{notification.readAt ? "ПРЕПОРЪКА ЗА ЛЕЧЕНИЕ" : "НОВА ПРЕПОРЪКА ЗА ЛЕЧЕНИЕ"}</span><h2>{notification.childName}</h2></div><span className="requestStatus">{new Date(notification.createdAt).toLocaleString("bg-BG")}</span></div><p>{notification.message}</p><p>Изпратено от медицинско лице: <strong>{notification.healthcareProfessional}</strong></p><button className="rolePrimary" type="button" onClick={() => openTreatment(notification)}>Прегледай лечението</button></article>)}
+    {requests.map(request => <article className="roleCard parentRequestCard" key={`diary-${request.requestId}`}><div className="parentRequestHeader"><div><span className="roleEyebrow">{request.status === "Completed" ? "ИЗПЪЛНЕНО" : "ИЗИСКВА СЕ ДНЕВНИК"}</span><h2>{request.childName} · {request.requestedDate}</h2></div><span className={`requestStatus ${request.status === "Completed" ? "isComplete" : ""}`}>{request.status === "Completed" ? "Попълнен" : "Чака попълване"}</span></div><p>Поискано от медицинско лице: <strong>{request.healthcareProfessional}</strong></p>{request.message && <p className="requestMessage">„{request.message}“</p>}{request.status !== "Completed" && <button className="rolePrimary" type="button" onClick={() => onOpenDiary(request)}>Отвори дневника за {request.requestedDate}</button>}{request.status === "Completed" && request.completedAt && <small>Отбелязано като попълнено: {new Date(request.completedAt).toLocaleString("bg-BG")}</small>}</article>)}
   </main>;
 }

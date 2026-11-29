@@ -16,8 +16,14 @@ export default function AppNavigation({ currentPage, email, displayName, role, t
   useEffect(() => {
     if (role !== "Parent" || !token) { setPendingNotifications(0); return undefined; }
     let active = true;
-    const refresh = () => apiRequest("/api/parent/food-diary-requests", { token }).then(items => {
-      if (active) setPendingNotifications(items.filter(item => item.status === "Pending").length);
+    const refresh = () => Promise.all([
+      apiRequest("/api/parent/food-diary-requests", { token }),
+      apiRequest("/api/parent/notifications", { token })
+    ]).then(([requests, medicalNotes]) => {
+      if (active) setPendingNotifications(
+        requests.filter(item => item.status === "Pending").length +
+        medicalNotes.filter(item => !item.readAt).length
+      );
     }).catch(() => { if (active) setPendingNotifications(0); });
     refresh();
     const timer = window.setInterval(refresh, 30000);

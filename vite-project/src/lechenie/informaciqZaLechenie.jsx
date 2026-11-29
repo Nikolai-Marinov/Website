@@ -15,7 +15,7 @@ const isMediaQuestion = (question) =>
   question.answerType === 'file' ||
   /сним|фот|виде|клип|photo|video|image/i.test(question.questionText || '');
 
-export default function TreatmentDetails({ selectedIds, onFinish, onBack, child }) {
+export default function TreatmentDetails({ selectedIds, onFinish, onBack, child, medicalMode = false }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [treatments, setTreatments] = useState([]);
   const [formData, setFormData] = useState({});
@@ -308,7 +308,7 @@ export default function TreatmentDetails({ selectedIds, onFinish, onBack, child 
       </div>
 
       <div className="content">
-        <h2 className="title">{current.name} за {child?.name}</h2>
+        <h2 className="title">{medicalMode ? `Препоръка: ${current.name} за ${child?.name}` : `${current.name} за ${child?.name}`}</h2>
 
         {(current.questions || []).filter((question) => !isMediaQuestion(question)).map((question) => {
           const key = `${currentTypeId}_${question.questionId}`;

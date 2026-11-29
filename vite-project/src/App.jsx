@@ -33,6 +33,7 @@ export default function App() {
         : sessionStorage.getItem("accessToken") ? "babyList" : "login"
 );
   const [selectedIds, setSelectedIds] = useState([]);
+  const [medicalTreatmentFlow, setMedicalTreatmentFlow] = useState(false);
   const [parent, setParent] = useState(() => {
     const accessToken = sessionStorage.getItem("accessToken");
     return accessToken ? { accessToken, email: sessionStorage.getItem("parentEmail") || "" } : null;
@@ -182,7 +183,13 @@ export default function App() {
       )}
 
       {accountReady && currentPage === "medicalDashboard" && parent?.roles?.includes("HealthcareProfessional") && (
-        <MedicalDashboard token={parent.accessToken} />
+        <MedicalDashboard token={parent.accessToken} onPrescribeTreatment={child => {
+          setSavedChildren([child]);
+          setCurrentChildIndex(0);
+          setSelectedIds([]);
+          setMedicalTreatmentFlow(true);
+          setCurrentPage("treatmentSelection");
+        }} />
       )}
 
       {accountReady && currentPage === "medicalAccess" && parent?.roles?.includes("Parent") && (
@@ -194,6 +201,9 @@ export default function App() {
           setFoodDiaryChild({ babyId: request.babyId, name: request.childName });
           setFoodDiaryDate(request.requestedDate);
           setCurrentPage("foodDiary");
+        }} onOpenTreatment={notification => {
+          setTreatmentChild({ babyId: notification.babyId, name: notification.childName });
+          setCurrentPage("treatmentHistory");
         }} />
       )}
 
@@ -245,7 +255,8 @@ export default function App() {
         <TreatmentSelectionPage
           key={savedChildren[currentChildIndex].babyId}
           child={savedChildren[currentChildIndex]}
-          onBack={() => setCurrentPage("babyList")}
+          medicalMode={medicalTreatmentFlow}
+          onBack={() => setCurrentPage(medicalTreatmentFlow ? "medicalDashboard" : "babyList")}
           onStart={(ids) => {
             setSelectedIds(ids);
             setCurrentPage("treatmentDetails");
@@ -258,9 +269,13 @@ export default function App() {
           key={savedChildren[currentChildIndex].babyId}
           child={savedChildren[currentChildIndex]}
           selectedIds={selectedIds}
+          medicalMode={medicalTreatmentFlow}
           onBack={() => setCurrentPage("treatmentSelection")}
           onFinish={() => {
-            setCurrentPage("babyList");
+            if (medicalTreatmentFlow) {
+              setMedicalTreatmentFlow(false);
+              setCurrentPage("medicalDashboard");
+            } else setCurrentPage("babyList");
           }}
         />
       )}

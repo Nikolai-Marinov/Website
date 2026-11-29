@@ -5,7 +5,7 @@ import { API_BASE_URL } from '../api.js';
 
 const API_URL = `${API_BASE_URL}/api/treatments/setup`;
 
-export default function TreatmentSelectionPage({ onStart, onBack, child }) {
+export default function TreatmentSelectionPage({ onStart, onBack, child, medicalMode = false }) {
   const [treatments, setTreatments] = useState([]);
   const [selected, setSelected] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -94,13 +94,15 @@ export default function TreatmentSelectionPage({ onStart, onBack, child }) {
   return (
     <div className="container">
       <h1 className="header">
-        {child?.name
+        {medicalMode && child?.name
+          ? `Препоръка за лечение за ${child.name}`
+          : child?.name
           ? `Лечение за ${child.name}`
           : 'Какво лечение получава бебето?'}
       </h1>
 
       <p className="subHeader">
-        Изберете всичко, което прилагате:
+        {medicalMode ? 'Изберете леченията, които препоръчвате, и попълнете указанията за родителя:' : 'Изберете всичко, което прилагате:'}
       </p>
 
       <div className="grid">
@@ -129,7 +131,7 @@ export default function TreatmentSelectionPage({ onStart, onBack, child }) {
         onClick={() => onStart(selected)}
         disabled={selected.length === 0}
       >
-        Продължи ({selected.length})
+          {medicalMode ? 'Продължи към указанията' : `Продължи (${selected.length})`}
       </button>
       {onBack && (
         <button
