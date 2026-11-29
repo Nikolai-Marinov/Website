@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
-using WebApplication1.Data; // Replace MyApi with your project's namespace
+using WebApplication1.Data; 
 using WebApplication1.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDataProtection()
     .PersistKeysToDbContext<ApplicationDbContext>();
 
-// Add services to the container.
+// Adding services to the containers.
 builder.Services.AddControllers();
 builder.Services.AddHttpClient(nameof(CloudinaryMediaStorage));
 builder.Services.AddScoped<CloudinaryMediaStorage>();
@@ -37,7 +37,7 @@ builder.Services.AddSwaggerGen(options =>
         });
 });
 
-// PostgreSQL database connection
+// Postgre database connection
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(
         BuildDatabaseConnectionString(builder.Configuration)));
@@ -68,7 +68,7 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
-// Create the application roles if they don't already exist.
+// Create the application role
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -92,8 +92,7 @@ using (var scope = app.Services.CreateScope())
         }
     }
 
-    // Optional first-admin bootstrap. Set ADMIN_EMAIL and ADMIN_PASSWORD in the
-    // API environment once; the account is created/promoted during startup.
+    
     var adminEmail = builder.Configuration["ADMIN_EMAIL"]?.Trim();
     var adminPassword = builder.Configuration["ADMIN_PASSWORD"];
     if (!string.IsNullOrWhiteSpace(adminEmail))

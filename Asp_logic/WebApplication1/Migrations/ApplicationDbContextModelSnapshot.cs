@@ -1201,6 +1201,22 @@ namespace WebApplication1.Migrations
                     b.ToTable("food_diary_requests");
                 });
 
+            modelBuilder.Entity("WebApplication1.Models.ParentNotification", b =>
+                {
+                    b.Property<int>("NotificationId").ValueGeneratedOnAdd().HasColumnType("integer").HasColumnName("notification_id").HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                    b.Property<string>("ParentId").IsRequired().HasMaxLength(450).HasColumnType("character varying(450)").HasColumnName("parent_id");
+                    b.Property<int>("BabyId").HasColumnType("integer").HasColumnName("baby_id");
+                    b.Property<string>("HealthcareProfessionalId").IsRequired().HasMaxLength(450).HasColumnType("character varying(450)").HasColumnName("healthcare_professional_id");
+                    b.Property<string>("Message").IsRequired().HasMaxLength(500).HasColumnType("character varying(500)").HasColumnName("message");
+                    b.Property<DateTime>("CreatedAt").HasColumnType("timestamp with time zone").HasColumnName("created_at");
+                    b.Property<DateTime?>("ReadAt").HasColumnType("timestamp with time zone").HasColumnName("read_at");
+                    b.HasKey("NotificationId");
+                    b.HasIndex("BabyId");
+                    b.HasIndex("HealthcareProfessionalId");
+                    b.HasIndex("ParentId", "CreatedAt");
+                    b.ToTable("parent_notifications");
+                });
+
             modelBuilder.Entity("WebApplication1.Models.FoodDiaryEntry", b =>
                 {
                     b.HasOne("WebApplication1.Models.Baby", "Baby").WithMany().HasForeignKey("BabyId").OnDelete(DeleteBehavior.Cascade).IsRequired();
@@ -1228,6 +1244,16 @@ namespace WebApplication1.Migrations
                 });
 
             modelBuilder.Entity("WebApplication1.Models.FoodDiaryRequest", b =>
+                {
+                    b.HasOne("WebApplication1.Models.Baby", "Baby").WithMany().HasForeignKey("BabyId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Parent").WithMany().HasForeignKey("ParentId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "HealthcareProfessional").WithMany().HasForeignKey("HealthcareProfessionalId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                    b.Navigation("Baby");
+                    b.Navigation("Parent");
+                    b.Navigation("HealthcareProfessional");
+                });
+
+            modelBuilder.Entity("WebApplication1.Models.ParentNotification", b =>
                 {
                     b.HasOne("WebApplication1.Models.Baby", "Baby").WithMany().HasForeignKey("BabyId").OnDelete(DeleteBehavior.Cascade).IsRequired();
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Parent").WithMany().HasForeignKey("ParentId").OnDelete(DeleteBehavior.Cascade).IsRequired();

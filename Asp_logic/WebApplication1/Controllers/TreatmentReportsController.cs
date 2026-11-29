@@ -10,7 +10,7 @@ namespace WebApplication1.Controllers;
 
 [ApiController]
 [Route("api/treatment-reports")]
-[Authorize]
+[Authorize(Roles = "Parent,HealthcareProfessional,Admin")]
 public class TreatmentReportsController : ControllerBase
 {
     private const long MaxFileSize = 20 * 1024 * 1024;
@@ -127,7 +127,7 @@ public class TreatmentReportsController : ControllerBase
     public async Task<IActionResult> SaveTreatments(
         [FromForm] SaveTreatmentReportsRequest request)
     {
-        if (!await OwnsBaby(request.BabyId))
+        if (!await CanSaveTreatments(request.BabyId))
             return NotFound();
 
         if (request.Treatments is null || request.Treatments.Count == 0)
@@ -259,6 +259,34 @@ public class TreatmentReportsController : ControllerBase
                 newReports.Add(report);
             }
 
+            if (User.IsInRole("HealthcareProfessional"))
+            {
+                var professionalId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+                var professionalEmail = await _context.Users
+                    .Where(user => user.Id == professionalId)
+                    .Select(user => user.Email)
+                    .FirstOrDefaultAsync();
+                var selectedTreatmentNames = request.Treatments
+                    .Select(item => treatmentsById[item.TreatmentId].Name)
+                    .Distinct()
+                    .ToList();
+                var child = await _context.Babies.FirstAsync(item => item.BabyId == request.BabyId);
+                var notificationMessage = $"Медицинско лице {professionalEmail ?? "от вашия медицински екип"} добави препоръка за лечение за {child.Name}: {string.Join(", ", selectedTreatmentNames)}.";
+                if (notificationMessage.Length > 500)
+                {
+                    notificationMessage = notificationMessage[..497] + "...";
+                }
+
+                _context.ParentNotifications.Add(new ParentNotification
+                {
+                    ParentId = child.ParentId,
+                    BabyId = child.BabyId,
+                    HealthcareProfessionalId = professionalId,
+                    Message = notificationMessage,
+                    CreatedAt = recordedAt
+                });
+            }
+
             await _context.SaveChangesAsync();
             await transaction.CommitAsync();
 
@@ -305,6 +333,21 @@ public class TreatmentReportsController : ControllerBase
         var parentId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         return !string.IsNullOrEmpty(parentId) && await _context.Babies.AnyAsync(baby =>
             baby.BabyId == babyId && baby.ParentId == parentId);
+    }
+
+    private async Task<bool> CanSaveTreatments(int babyId)
+    {
+        var baby = await _context.Babies.AsNoTracking().FirstOrDefaultAsync(item => item.BabyId == babyId);
+        if (baby is null) return false;
+        if (User.IsInRole("Admin")) return true;
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId)) return false;
+        if (User.IsInRole("Parent")) return baby.ParentId == userId;
+        if (!User.IsInRole("HealthcareProfessional")) return false;
+
+        return await _context.HealthcareAccessGrants.AnyAsync(grant =>
+            grant.ParentId == baby.ParentId && grant.HealthcareProfessionalId == userId);
     }
 
     private async Task<bool> CanViewBaby(int babyId)

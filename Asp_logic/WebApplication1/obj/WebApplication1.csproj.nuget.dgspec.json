@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\WebApplication1.csproj": {}
+    "C:\\Users\\PC1\\Desktop\\Proekt\\Система за управление на училище на здрави деца\\Asp_logic\\WebApplication1\\WebApplication1.csproj": {}
   },
   "projects": {
-    "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\WebApplication1.csproj": {
+    "C:\\Users\\PC1\\Desktop\\Proekt\\Система за управление на училище на здрави деца\\Asp_logic\\WebApplication1\\WebApplication1.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\WebApplication1.csproj",
+        "projectUniqueName": "C:\\Users\\PC1\\Desktop\\Proekt\\Система за управление на училище на здрави деца\\Asp_logic\\WebApplication1\\WebApplication1.csproj",
         "projectName": "WebApplication1",
-        "projectPath": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\WebApplication1.csproj",
+        "projectPath": "C:\\Users\\PC1\\Desktop\\Proekt\\Система за управление на училище на здрави деца\\Asp_logic\\WebApplication1\\WebApplication1.csproj",
         "packagesPath": "C:\\Users\\PC1\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\PC1\\Desktop\\Proekt\\Website\\Asp_logic\\WebApplication1\\obj\\",
+        "outputPath": "C:\\Users\\PC1\\Desktop\\Proekt\\Система за управление на училище на здрави деца\\Asp_logic\\WebApplication1\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -55,6 +55,10 @@
             "CloudinaryDotNet": {
               "target": "Package",
               "version": "[1.29.3, )"
+            },
+            "Microsoft.AspNetCore.DataProtection.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.11, )"
             },
             "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
               "target": "Package",

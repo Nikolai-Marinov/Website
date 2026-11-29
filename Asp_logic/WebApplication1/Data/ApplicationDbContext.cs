@@ -42,6 +42,7 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>, IDataProtec
     public DbSet<HealthcareAccessGrant> HealthcareAccessGrants => Set<HealthcareAccessGrant>();
     public DbSet<ParentProfile> ParentProfiles => Set<ParentProfile>();
     public DbSet<FoodDiaryRequest> FoodDiaryRequests => Set<FoodDiaryRequest>();
+    public DbSet<ParentNotification> ParentNotifications => Set<ParentNotification>();
     public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
     protected override void OnModelCreating(ModelBuilder builder)
@@ -111,6 +112,27 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>, IDataProtec
 
         builder.Entity<FoodDiaryRequest>()
             .HasIndex(request => new { request.BabyId, request.RequestedDate, request.Status });
+
+        builder.Entity<ParentNotification>()
+            .HasOne(notification => notification.Baby)
+            .WithMany()
+            .HasForeignKey(notification => notification.BabyId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<ParentNotification>()
+            .HasOne(notification => notification.Parent)
+            .WithMany()
+            .HasForeignKey(notification => notification.ParentId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<ParentNotification>()
+            .HasOne(notification => notification.HealthcareProfessional)
+            .WithMany()
+            .HasForeignKey(notification => notification.HealthcareProfessionalId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<ParentNotification>()
+            .HasIndex(notification => new { notification.ParentId, notification.CreatedAt });
 
         builder.Entity<Symptom>()
             .HasOne(s => s.Baby)
