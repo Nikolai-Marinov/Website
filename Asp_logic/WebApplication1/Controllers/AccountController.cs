@@ -136,6 +136,34 @@ public class AccountController : ControllerBase
         return Ok(new { message = genericMessage });
     }
 
+    [AllowAnonymous]
+    [HttpPost("request-password-reset")]
+    public async Task<IActionResult> RequestPasswordReset([FromBody] ResendConfirmationRequest request)
+    {
+        const string genericMessage = "Ако има потвърден профил с този имейл, ще изпратим връзка за смяна на паролата.";
+        var email = request.Email?.Trim();
+        if (string.IsNullOrWhiteSpace(email) || !new System.ComponentModel.DataAnnotations.EmailAddressAttribute().IsValid(email))
+            return Ok(new { message = genericMessage });
+
+        if (!_emailConfirmation.IsConfigured)
+            return StatusCode(503, new { message = "Изпращането на имейли все още не е настроено." });
+
+        var user = await _userManager.FindByEmailAsync(email);
+        if (user is null || !user.EmailConfirmed) return Ok(new { message = genericMessage });
+
+        try
+        {
+            await _emailConfirmation.SendPasswordSetupAsync(user);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to send a password reset email.");
+            return StatusCode(503, new { message = "Имейлът за смяна на паролата не можа да бъде изпратен. Опитайте отново по-късно." });
+        }
+
+        return Ok(new { message = genericMessage });
+    }
+
     [HttpGet("me")]
     public async Task<IActionResult> Me()
     {

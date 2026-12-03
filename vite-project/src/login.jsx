@@ -15,6 +15,9 @@ export default function Login({ onSignInClick }) {
   const [resending, setResending] = useState(false);
   const [resendMessage, setResendMessage] = useState("");
   const [resendError, setResendError] = useState("");
+  const [resettingPassword, setResettingPassword] = useState(false);
+  const [resetMessage, setResetMessage] = useState("");
+  const [resetError, setResetError] = useState("");
 
   const handleSignIn = async (e) => {
     e.preventDefault();
@@ -62,6 +65,21 @@ export default function Login({ onSignInClick }) {
       setResendError(err.message);
     } finally {
       setResending(false);
+    }
+  };
+
+  const requestPasswordReset = async () => {
+    setResettingPassword(true); setResetMessage(""); setResetError("");
+    try {
+      const result = await apiRequest("/api/account/request-password-reset", {
+        method: "POST",
+        body: JSON.stringify({ email: email.trim() })
+      });
+      setResetMessage(result.message);
+    } catch (err) {
+      setResetError(err.message);
+    } finally {
+      setResettingPassword(false);
     }
   };
 
@@ -120,6 +138,11 @@ export default function Login({ onSignInClick }) {
           </button>
           {resendError && <p className="resend-confirmation-error" role="alert">{resendError}</p>}
           {resendMessage && <p className="resend-confirmation-message" role="status">{resendMessage}</p>}
+          <button type="button" className="resend-confirmation-button" onClick={requestPasswordReset} disabled={resettingPassword}>
+            {resettingPassword ? "Изпращане…" : "Забравена парола? Изпратете връзка за смяна"}
+          </button>
+          {resetError && <p className="resend-confirmation-error" role="alert">{resetError}</p>}
+          {resetMessage && <p className="resend-confirmation-message" role="status">{resetMessage}</p>}
         </form>
 
       </div>
