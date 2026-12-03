@@ -44,8 +44,26 @@ public class AdminController(
         var displayNames = await db.ParentProfiles.AsNoTracking().ToDictionaryAsync(profile => profile.UserId, profile => profile.DisplayName);
         var result = new List<object>();
         foreach (var user in users)
-            result.Add(new { userId = user.Id, email = user.Email, emailConfirmed = user.EmailConfirmed, displayName = displayNames.GetValueOrDefault(user.Id), roles = await userManager.GetRolesAsync(user) });
+            result.Add(new { userId = user.Id, email = user.Email, emailConfirmed = user.EmailConfirmed, isEnabled = user.LockoutEnd != DateTimeOffset.MaxValue, displayName = displayNames.GetValueOrDefault(user.Id), roles = await userManager.GetRolesAsync(user) });
         return Ok(result);
+    }
+
+    [HttpPut("parents/{parentId}/status")]
+    public async Task<IActionResult> SetParentStatus(string parentId, [FromBody] SetParentStatusRequest request)
+    {
+        var parent = await userManager.FindByIdAsync(parentId);
+        if (parent is null || !await userManager.IsInRoleAsync(parent, "Parent")) return NotFound();
+
+        var lockoutEnabled = await userManager.SetLockoutEnabledAsync(parent, true);
+        if (!lockoutEnabled.Succeeded) return BadRequest(new { errors = lockoutEnabled.Errors.Select(error => error.Description) });
+
+        var lockoutEnd = await userManager.SetLockoutEndDateAsync(parent, request.Enabled ? null : DateTimeOffset.MaxValue);
+        if (!lockoutEnd.Succeeded) return BadRequest(new { errors = lockoutEnd.Errors.Select(error => error.Description) });
+
+        if (request.Enabled)
+            await userManager.ResetAccessFailedCountAsync(parent);
+
+        return Ok(new { parentId = parent.Id, enabled = request.Enabled });
     }
 
     [HttpPost("healthcare-professionals")]
@@ -198,3 +216,4 @@ public class AdminController(
 
 public class CreateHealthcareProfessionalRequest { public string Email { get; set; } = ""; public string Password { get; set; } = ""; }
 public class SetUserRoleRequest { public string Role { get; set; } = ""; }
+public class SetParentStatusRequest { public bool Enabled { get; set; } }

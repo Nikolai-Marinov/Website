@@ -18,6 +18,7 @@ export function AdminDashboard({ token }) {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [resettingParentId, setResettingParentId] = useState("");
+  const [updatingParentStatusId, setUpdatingParentStatusId] = useState("");
 
   const load = async () => {
     const [stats, accountList, childList, accessList] = await Promise.all([
@@ -64,6 +65,20 @@ export function AdminDashboard({ token }) {
     finally { setResettingParentId(""); }
   };
 
+  const updateParentStatus = async user => {
+    const enabled = user.isEnabled === false;
+    if (!enabled && !window.confirm(`Да деактивирам ли профила на родителя ${user.displayName || user.email}?`)) return;
+    setError(""); setMessage(""); setUpdatingParentStatusId(user.userId);
+    try {
+      await apiRequest(`/api/admin/parents/${encodeURIComponent(user.userId)}/status`, {
+        method: "PUT", token, body: JSON.stringify({ enabled })
+      });
+      setMessage(enabled ? "Родителският профил е активиран." : "Родителският профил е деактивиран.");
+      await load();
+    } catch (err) { setError(err.message); }
+    finally { setUpdatingParentStatusId(""); }
+  };
+
   const revokeSharedAccess = async grant => {
     if (!window.confirm(`Да отнема ли достъпа на ${grant.healthcareProfessionalEmail} до данните на ${grant.parentName}?`)) return;
     setError(""); setMessage("");
@@ -90,7 +105,7 @@ export function AdminDashboard({ token }) {
       </section>
       <section className="roleCard roleRoleInfo"><div className="roleCardHeading"><ShieldCheck size={20}/><h2>Роли в системата</h2></div><ul><li><strong>Администратор</strong><span>Управление на профили, роли и всички записи.</span></li><li><strong>Медицинско лице</strong><span>Преглед на информацията, споделена от родител.</span></li><li><strong>Родител</strong><span>Управление на децата и техните записи.</span></li></ul></section>
     </div>
-    <section className="roleCard roleWide"><div className="roleCardHeading"><Users size={20}/><h2>Потребители и роли</h2></div><div className="roleTableWrap"><table className="roleTable"><thead><tr><th>Име</th><th>Имейл</th><th>Текуща роля</th><th>Промяна на роля</th><th>Смяна на парола</th></tr></thead><tbody>{users.map(user => <tr key={user.userId}><td>{user.displayName || "—"}</td><td>{user.email}</td><td>{user.roles.map(role => roleNames[role] || role).join(", ")}</td><td><select value={user.roles.includes("Admin") ? "Admin" : user.roles[0] || "Parent"} onChange={e => updateRole(user.userId, e.target.value)} aria-label={`Роля за ${user.email}`}><option value="Parent">Родител</option><option value="HealthcareProfessional">Медицинско лице</option><option value="Admin">Администратор</option></select></td><td>{user.roles.includes("Parent") && <><button type="button" className="rolePrimary" disabled={Boolean(resettingParentId) || !user.emailConfirmed} onClick={() => sendParentPasswordReset(user)}>{resettingParentId === user.userId ? "Изпращане…" : "Изпрати връзка"}</button>{!user.emailConfirmed && <small className="roleMuted">Непотвърден имейл</small>}</>}</td></tr>)}</tbody></table></div></section>
+    <section className="roleCard roleWide"><div className="roleCardHeading"><Users size={20}/><h2>Потребители и роли</h2></div><div className="roleTableWrap"><table className="roleTable"><thead><tr><th>Име</th><th>Имейл</th><th>Текуща роля</th><th>Промяна на роля</th><th>Смяна на парола</th><th>Профил на родителя</th></tr></thead><tbody>{users.map(user => <tr key={user.userId}><td>{user.displayName || "—"}</td><td>{user.email}</td><td>{user.roles.map(role => roleNames[role] || role).join(", ")}</td><td><select value={user.roles.includes("Admin") ? "Admin" : user.roles[0] || "Parent"} onChange={e => updateRole(user.userId, e.target.value)} aria-label={`Роля за ${user.email}`}><option value="Parent">Родител</option><option value="HealthcareProfessional">Медицинско лице</option><option value="Admin">Администратор</option></select></td><td>{user.roles.includes("Parent") && <><button type="button" className="rolePrimary" disabled={Boolean(resettingParentId) || !user.emailConfirmed} onClick={() => sendParentPasswordReset(user)}>{resettingParentId === user.userId ? "Изпращане…" : "Изпрати връзка"}</button>{!user.emailConfirmed && <small className="roleMuted">Непотвърден имейл</small>}</>}</td><td>{user.roles.includes("Parent") && <button type="button" className={user.isEnabled === false ? "rolePrimary" : "roleDanger"} disabled={Boolean(updatingParentStatusId)} onClick={() => updateParentStatus(user)}>{updatingParentStatusId === user.userId ? "Запазване…" : user.isEnabled === false ? "Активирай" : "Деактивирай"}</button>}</td></tr>)}</tbody></table></div></section>
     <section className="roleCard roleWide"><div className="roleCardHeading"><ShieldCheck size={20}/><h2>Споделен достъп до данни</h2></div><p className="roleMuted">Тук са само активните връзки между родителски и медицински профили. Отнемането на достъп не изтрива родителския профил.</p>{sharedAccess.length === 0 ? <p className="roleMuted">В момента няма споделен достъп.</p> : <div className="roleTableWrap"><table className="roleTable"><thead><tr><th>Родител</th><th>Медицинско лице</th><th>Предоставен на</th><th>Действие</th></tr></thead><tbody>{sharedAccess.map(grant => <tr key={grant.grantId}><td><strong>{grant.parentName}</strong><br/><small>{grant.parentEmail}</small></td><td>{grant.healthcareProfessionalEmail}</td><td>{new Date(grant.grantedAt).toLocaleString("bg-BG")}</td><td><button type="button" className="roleDanger" onClick={() => revokeSharedAccess(grant)}>Отнеми достъпа</button></td></tr>)}</tbody></table></div>}</section>
     <section className="roleCard roleWide"><div className="roleCardHeading"><Baby size={20}/><h2>Деца в системата</h2></div><div className="roleTableWrap"><table className="roleTable"><thead><tr><th>Дете</th><th>Родено на</th><th>Родител</th></tr></thead><tbody>{patients.map(child => <tr key={child.babyId}><td>{child.name}</td><td>{child.birthDate}</td><td><strong>{child.parentName}</strong><br/><small>{child.parentEmail}</small></td></tr>)}</tbody></table></div></section>
   </main>;
@@ -113,6 +128,7 @@ export function MedicalDashboard({ token, onPrescribeTreatment }) {
   const [requestBusy, setRequestBusy] = useState(false);
   const [success, setSuccess] = useState("");
   const [passwordResetBusy, setPasswordResetBusy] = useState(false);
+  const [parentStatusBusy, setParentStatusBusy] = useState(false);
   useEffect(() => {
     let active = true;
     const refresh = () => apiRequest("/api/medical-portal/parents", { token })
@@ -171,6 +187,22 @@ export function MedicalDashboard({ token, onPrescribeTreatment }) {
     finally { setPasswordResetBusy(false); }
   };
 
+  const updateSelectedParentStatus = async () => {
+    if (!selectedParent) return;
+    const enabled = selectedParent.isEnabled === false;
+    if (!enabled && !window.confirm(`Да деактивирам ли профила на ${selectedParent.parentName}?`)) return;
+    setError(""); setSuccess(""); setParentStatusBusy(true);
+    try {
+      const result = await apiRequest(`/api/medical-portal/parents/${encodeURIComponent(selectedParent.parentId)}/status`, {
+        method: "PUT", token, body: JSON.stringify({ enabled })
+      });
+      setSelectedParent(current => current ? { ...current, isEnabled: result.enabled } : current);
+      setParents(current => current.map(parent => parent.parentId === result.parentId ? { ...parent, isEnabled: result.enabled } : parent));
+      setSuccess(enabled ? "Родителският профил е активиран." : "Родителският профил е деактивиран.");
+    } catch (err) { setError(err.message); }
+    finally { setParentStatusBusy(false); }
+  };
+
   useEffect(() => {
     let active = true; const urls = {};
     const ids = (patient?.symptomVersions || []).flatMap(version => version.symptoms || []).flatMap(symptom => symptom.files || []).map(file => file.fileId);
@@ -218,7 +250,7 @@ export function MedicalDashboard({ token, onPrescribeTreatment }) {
     {error && <p className="roleError" role="alert">{error}</p>}{success && <p className="roleSuccess">{success}</p>}{loading && <div className="roleCard">Зареждане…</div>}
     {!loading && !selectedParent && parents.length === 0 && <div className="roleEmpty"><ShieldCheck size={28}/><h2>Все още няма споделени родители</h2><p>Родител трябва да предостави достъп до вашия медицински профил.</p></div>}
     {!loading && !selectedParent && parents.length > 0 && <section className="roleCard"><div className="roleCardHeading"><Users size={20}/><h2>1. Изберете родител</h2></div><p className="roleMuted">Показани са родителите, които са споделили достъп с вас.</p><div className="roleSelectGrid">{parents.map(parent => <button className="roleSelectCard" type="button" key={parent.parentId} onClick={() => chooseParent(parent)}><strong>{parent.parentName}</strong><small>{parent.childrenCount} {parent.childrenCount === 1 ? "дете" : "деца"}</small></button>)}</div></section>}
-    {!loading && selectedParent && !selectedChild && <section className="roleCard"><button type="button" className="roleBackLink" onClick={goBack}>← Към родителите</button><div className="roleCardHeading"><Baby size={20}/><h2>2. Деца на {selectedParent.parentName}</h2></div><p className="roleMuted">Имейл за вход: {selectedParent.email}</p><button type="button" className="rolePrimary" disabled={passwordResetBusy || !selectedParent.emailConfirmed} onClick={sendParentPasswordReset}>{passwordResetBusy ? "Изпращане…" : "Изпрати връзка за смяна на паролата"}</button>{!selectedParent.emailConfirmed && <small className="roleMuted">Родителят трябва първо да потвърди имейла си.</small>}{children.length === 0 ? <p className="roleMuted">В този профил няма добавени деца.</p> : <div className="roleSelectGrid">{children.map(child => <button className="roleSelectCard" type="button" key={child.babyId} onClick={() => chooseChild(child)}><strong>{child.name}</strong><small>Роден/а на {child.birthDate}</small></button>)}</div>}</section>}
+    {!loading && selectedParent && !selectedChild && <section className="roleCard"><button type="button" className="roleBackLink" onClick={goBack}>← Към родителите</button><div className="roleCardHeading"><Baby size={20}/><h2>2. Деца на {selectedParent.parentName}</h2></div><p className="roleMuted">Имейл за вход: {selectedParent.email}</p><p className="roleMuted">Статус на профила: <strong>{selectedParent.isEnabled === false ? "Деактивиран" : "Активен"}</strong></p><button type="button" className={selectedParent.isEnabled === false ? "rolePrimary" : "roleDanger"} disabled={parentStatusBusy} onClick={updateSelectedParentStatus}>{parentStatusBusy ? "Запазване…" : selectedParent.isEnabled === false ? "Активирай профила" : "Деактивирай профила"}</button><button type="button" className="rolePrimary" disabled={passwordResetBusy || !selectedParent.emailConfirmed} onClick={sendParentPasswordReset}>{passwordResetBusy ? "Изпращане…" : "Изпрати връзка за смяна на паролата"}</button>{!selectedParent.emailConfirmed && <small className="roleMuted">Родителят трябва първо да потвърди имейла си.</small>}{children.length === 0 ? <p className="roleMuted">В този профил няма добавени деца.</p> : <div className="roleSelectGrid">{children.map(child => <button className="roleSelectCard" type="button" key={child.babyId} onClick={() => chooseChild(child)}><strong>{child.name}</strong><small>Роден/а на {child.birthDate}</small></button>)}</div>}</section>}
     {!loading && patient && selectedChild && <>
       <button type="button" className="roleBackLink" onClick={goBack}>← Към децата на {selectedParent?.parentName}</button>
       <section className="roleCard medicalAnchor"><div className="roleCardHeading"><ClipboardList size={20}/><h2>Назначаване на лечение</h2></div><p className="roleMuted">Изберете лечение и попълнете указанията. След запазване родителят ще получи известие в сайта.</p><button type="button" className="rolePrimary" onClick={() => onPrescribeTreatment?.(selectedChild)}>Добави препоръка за лечение</button></section>

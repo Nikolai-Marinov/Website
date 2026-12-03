@@ -33,16 +33,37 @@ public class MedicalPortalController(
                              join profile in db.ParentProfiles.AsNoTracking() on user.Id equals profile.UserId into profiles
                              from profile in profiles.DefaultIfEmpty()
                              orderby profile != null ? profile.DisplayName : user.Email
-                             select new { parentId = user.Id, parentName = profile == null ? user.Email : profile.DisplayName, email = user.Email, emailConfirmed = user.EmailConfirmed })
+                             select new { parentId = user.Id, parentName = profile == null ? user.Email : profile.DisplayName, email = user.Email, emailConfirmed = user.EmailConfirmed, isEnabled = user.LockoutEnd != DateTimeOffset.MaxValue })
             .ToListAsync();
 
         var result = new List<object>();
         foreach (var parent in parents)
         {
             var count = await db.Babies.CountAsync(baby => baby.ParentId == parent.parentId);
-            result.Add(new { parent.parentId, parent.parentName, parent.email, parent.emailConfirmed, childrenCount = count });
+            result.Add(new { parent.parentId, parent.parentName, parent.email, parent.emailConfirmed, parent.isEnabled, childrenCount = count });
         }
         return Ok(result);
+    }
+
+    [HttpPut("parents/{parentId}/status")]
+    public async Task<IActionResult> SetParentStatus(string parentId, [FromBody] MedicalSetParentStatusRequest request)
+    {
+        var professionalId = CurrentUserId();
+        if (professionalId is null || !await HasParentAccess(parentId, professionalId)) return NotFound();
+
+        var parent = await userManager.FindByIdAsync(parentId);
+        if (parent is null || !await userManager.IsInRoleAsync(parent, "Parent")) return NotFound();
+
+        var lockoutEnabled = await userManager.SetLockoutEnabledAsync(parent, true);
+        if (!lockoutEnabled.Succeeded) return BadRequest(new { errors = lockoutEnabled.Errors.Select(error => error.Description) });
+
+        var lockoutEnd = await userManager.SetLockoutEndDateAsync(parent, request.Enabled ? null : DateTimeOffset.MaxValue);
+        if (!lockoutEnd.Succeeded) return BadRequest(new { errors = lockoutEnd.Errors.Select(error => error.Description) });
+
+        if (request.Enabled)
+            await userManager.ResetAccessFailedCountAsync(parent);
+
+        return Ok(new { parentId = parent.Id, enabled = request.Enabled });
     }
 
     [HttpGet("parents/{parentId}/children")]
@@ -195,4 +216,9 @@ public class CreateFoodDiaryRequest
     public int BabyId { get; set; }
     public DateOnly RequestedDate { get; set; }
     public string? Message { get; set; }
+}
+
+public class MedicalSetParentStatusRequest
+{
+    public bool Enabled { get; set; }
 }

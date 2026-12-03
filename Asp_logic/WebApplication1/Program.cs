@@ -130,6 +130,23 @@ if (app.Environment.IsDevelopment())
 app.UseCors("ReactFrontend");
 
 app.UseAuthentication();
+app.Use(async (context, next) =>
+{
+    if (context.User.Identity?.IsAuthenticated == true && context.User.IsInRole("Parent"))
+    {
+        var parentId = context.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        var userManager = context.RequestServices.GetRequiredService<UserManager<IdentityUser>>();
+        var parent = parentId is null ? null : await userManager.FindByIdAsync(parentId);
+        if (parent?.LockoutEnd == DateTimeOffset.MaxValue)
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            await context.Response.WriteAsJsonAsync(new { message = "Родителският профил е временно деактивиран. Свържете се с администратора или медицинското лице." });
+            return;
+        }
+    }
+
+    await next();
+});
 app.UseAuthorization();
 
 app.MapControllers();
