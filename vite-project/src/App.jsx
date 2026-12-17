@@ -13,6 +13,7 @@ import TreatmentDetails from "./lechenie/informaciqZaLechenie.jsx";
 import TreatmentHistory from "./lechenie/TreatmentHistory.jsx";
 import TreatmentVersionPage from "./lechenie/TreatmentVersionPage.jsx";
 import FoodDiaryPage from "./FoodDiaryPage.jsx";
+import InformationPage from "./InformationPage.jsx";
 import AppNavigation from "./AppNavigation.jsx";
 import { ProfilePage, SettingsPage, AboutPage } from "./AccountPages.jsx";
 import EmailConfirmationPage from "./EmailConfirmationPage.jsx";
@@ -177,6 +178,8 @@ export default function App() {
       )}
 
       {accountReady && currentPage === "about" && authenticated && <AboutPage />}
+
+      {accountReady && currentPage === "information" && authenticated && <InformationPage token={parent?.accessToken} role={parent?.roles?.includes("Admin") ? "Admin" : parent?.roles?.includes("HealthcareProfessional") ? "HealthcareProfessional" : "Parent"} />}
 
       {accountReady && currentPage === "adminDashboard" && parent?.roles?.includes("Admin") && (
         <AdminDashboard token={parent.accessToken} />

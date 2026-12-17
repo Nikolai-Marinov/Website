@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Home, UserRound, Settings, CircleHelp, LogOut, HeartPulse, ShieldCheck, Bell } from "lucide-react";
+import { Home, UserRound, Settings, CircleHelp, LogOut, HeartPulse, ShieldCheck, Bell, Info } from "lucide-react";
 import { apiRequest } from "./api.js";
 import "./AppNavigation.css";
 import "./AppNavBadge.css";
@@ -9,6 +9,7 @@ const items = [
   { id: "profile", label: "Профил", Icon: UserRound },
   { id: "settings", label: "Настройки", Icon: Settings },
   { id: "about", label: "За проекта", Icon: CircleHelp },
+  { id: "information", label: "Информация", Icon: Info },
 ];
 
 export default function AppNavigation({ currentPage, email, displayName, role, token, onNavigate, onSignOut }) {
@@ -33,9 +34,9 @@ export default function AppNavigation({ currentPage, email, displayName, role, t
   const roleItems = role === "Admin"
     ? [{ id: homeId, label: "Администрация", Icon: Settings }, { id: "babyList", label: "Деца", Icon: Home }, ...items.slice(1)]
     : role === "HealthcareProfessional"
-      ? [{ id: homeId, label: "Медицински портал", Icon: HeartPulse }, ...items.filter(item => ["profile", "settings", "about"].includes(item.id))]
+      ? [{ id: homeId, label: "Медицински портал", Icon: HeartPulse }, ...items.filter(item => ["profile", "settings", "about", "information"].includes(item.id))]
       : [...items.slice(0, 2), { id: "medicalAccess", label: "Достъп за лекар", Icon: ShieldCheck }, { id: "notifications", label: "Известия", Icon: Bell }, ...items.slice(2)];
-  const activePage = ["babyList", "profile", "settings", "about"].includes(currentPage)
+  const activePage = ["babyList", "profile", "settings", "about", "information"].includes(currentPage)
     ? currentPage
     : currentPage === "medicalAccess" ? "medicalAccess" : homeId;
   const accountLabel = role === "Parent" ? (displayName || email) : email;

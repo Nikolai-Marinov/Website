@@ -43,6 +43,7 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>, IDataProtec
     public DbSet<ParentProfile> ParentProfiles => Set<ParentProfile>();
     public DbSet<FoodDiaryRequest> FoodDiaryRequests => Set<FoodDiaryRequest>();
     public DbSet<ParentNotification> ParentNotifications => Set<ParentNotification>();
+    public DbSet<InformationMessage> InformationMessages => Set<InformationMessage>();
     public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
     protected override void OnModelCreating(ModelBuilder builder)
@@ -130,6 +131,9 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>, IDataProtec
             .WithMany()
             .HasForeignKey(notification => notification.HealthcareProfessionalId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<InformationMessage>()
+            .HasIndex(message => message.CreatedAt);
 
         builder.Entity<ParentNotification>()
             .HasIndex(notification => new { notification.ParentId, notification.CreatedAt });

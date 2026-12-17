@@ -1201,6 +1201,20 @@ namespace WebApplication1.Migrations
                     b.ToTable("food_diary_requests");
                 });
 
+            modelBuilder.Entity("WebApplication1.Models.InformationMessage", b =>
+                {
+                    b.Property<int>("MessageId").ValueGeneratedOnAdd().HasColumnType("integer").HasColumnName("message_id").HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                    b.Property<string>("Title").HasMaxLength(160).HasColumnType("character varying(160)").HasColumnName("title");
+                    b.Property<string>("Message").IsRequired().HasMaxLength(5000).HasColumnType("character varying(5000)").HasColumnName("message");
+                    b.Property<string>("AuthorId").IsRequired().HasMaxLength(450).HasColumnType("character varying(450)").HasColumnName("author_id");
+                    b.Property<string>("AuthorName").IsRequired().HasMaxLength(180).HasColumnType("character varying(180)").HasColumnName("author_name");
+                    b.Property<string>("AuthorRole").IsRequired().HasMaxLength(40).HasColumnType("character varying(40)").HasColumnName("author_role");
+                    b.Property<DateTime>("CreatedAt").HasColumnType("timestamp with time zone").HasColumnName("created_at");
+                    b.HasKey("MessageId");
+                    b.HasIndex("CreatedAt");
+                    b.ToTable("information_messages");
+                });
+
             modelBuilder.Entity("WebApplication1.Models.ParentNotification", b =>
                 {
                     b.Property<int>("NotificationId").ValueGeneratedOnAdd().HasColumnType("integer").HasColumnName("notification_id").HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
