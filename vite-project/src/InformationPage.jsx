@@ -16,11 +16,27 @@ export default function InformationPage({ token, role }) {
 
   useEffect(() => {
     let active = true;
-    apiRequest("/api/information-messages", { token })
-      .then(items => { if (active) setMessages(items); })
+    const refresh = () => apiRequest("/api/information-messages", { token })
+      .then(items => {
+        if (active) {
+          setMessages(current => items.length < current.length ? current : items);
+          setError("");
+        }
+      })
       .catch(err => { if (active) setError(err.message); })
       .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
+    const refreshWhenVisible = () => { if (!document.hidden) refresh(); };
+
+    refresh();
+    const timer = window.setInterval(refresh, 15000);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    };
   }, [token]);
 
   const publish = async event => {
@@ -42,7 +58,7 @@ export default function InformationPage({ token, role }) {
   return <main className="rolePage informationPage">
     <header className="rolePageHeader"><span className="roleEyebrow">ИНФОРМАЦИЯ</span><h1>Информационен блок</h1><p>Съобщения от администратора и медицинския екип за родителите.</p></header>
     {canPost && <section className="roleCard"><div className="roleCardHeading"><Send size={20}/><h2>Ново съобщение</h2></div><p className="roleMuted">Публикуваното съобщение ще се вижда от всички родителски профили.</p><form className="roleForm informationForm" onSubmit={publish}><label>Заглавие (по желание)<input value={title} onChange={event => setTitle(event.target.value)} maxLength={160} /></label><label>Съобщение<textarea value={message} onChange={event => setMessage(event.target.value)} maxLength={5000} rows={5} required /></label><div className="informationFormFooter"><small>{message.length}/5000</small><button className="rolePrimary" disabled={saving || !message.trim()}>{saving ? "Публикуване…" : "Публикувай"}</button></div></form></section>}
-    {!canPost && <section className="roleCard informationReadOnly"><Info size={20}/><p>Тази страница съдържа съобщения от администратора и медицинския екип. Родителите могат да ги преглеждат.</p></section>}
+    {!canPost && <section className="roleCard informationReadOnly"><Info size={20}/><p>Тази страница съдържа съобщения от администратора и медицинския екип. Списъкът се обновява автоматично на всеки 15 секунди.</p></section>}
     {error && <p className="roleError" role="alert">{error}</p>}{success && <p className="roleSuccess" role="status">{success}</p>}
     {loading && <section className="roleCard">Зареждане на съобщенията…</section>}
     {!loading && messages.length === 0 && <section className="roleEmpty"><Info size={28}/><h2>Все още няма съобщения</h2><p>Публикуваната информация ще се появи тук.</p></section>}
